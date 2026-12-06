@@ -1700,7 +1700,7 @@ function doClickAction(el){
 function startDrag(mode, e, el){
   const p = svgPt(e);
   const bb = bboxOf(el);
-  drag = { mode, el, p0: p, x0: el.x, y0: el.y, w0: bb.w, h0: bb.h, rot0: el.rot || 0,
+  drag = { mode, el, p0: p, x0: el.x, y0: el.y, w0: bb.w, h0: bb.h, rot0: el.rot || 0, s0: el.size || 0,
     mx0: {}, my0: {}, mw0: {}, mh0: {}, gax: 0, gay: 0 };
   if (el.gid) { // 编组：记录所有成员初始状态，锚点取组内成员最小 x/y
     const members = scene.elements.filter(m => m.gid === el.gid);
@@ -1729,6 +1729,17 @@ function onDragMove(e){
     const dx = p.x - drag.p0.x, dy = p.y - drag.p0.y;
     const ldx = dx * Math.cos(rad) - dy * Math.sin(rad);
     const ldy = dx * Math.sin(rad) + dy * Math.cos(rad);
+    const lockR = el.groupKind === 'player' || el.groupKind === 'list'; // 播放器/列表小组件：等比缩放
+    if (lockR && drag.w0 > 0) {
+      const k = Math.max(0.15, (drag.w0 + ldx) / drag.w0);
+      el.w = Math.max(16, n(drag.w0 * k));
+      if (el.kind === 'text') {
+        el.size = Math.max(6, Math.round(drag.s0 * k));
+        el.h = Math.max(16, n(drag.h0 * k));
+      } else {
+        el.h = Math.max(16, n(drag.h0 * k));
+      }
+    } else {
     el.w = Math.max(16, n(drag.w0 + ldx));
     if (el.kind === 'text') {
       const lines = Math.max(1, textMetrics(el).lines.length * 1.3);
@@ -1736,6 +1747,7 @@ function onDragMove(e){
     }
     else el.h = Math.max(16, n(drag.h0 + ldy));
     if (el.kind === 'shape' && el.shape === 'circle') el.h = el.w;
+    }
     if (el.gid && drag.w0 > 0 && drag.h0 > 0) { // 编组：以被拖元素左上角为锚点等比联动缩放
       const rx = el.w / drag.w0, ry = el.h / drag.h0;
       scene.elements.forEach(m => {
