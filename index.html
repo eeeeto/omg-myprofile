@@ -646,6 +646,17 @@ function maskShape(el){ // 蒙版形状（适配图片位置与宽高）
   return shapeMarkup(fake, 'clip');
 }
 
+/* 元素级整体透明度与投影（litsec 板块等使用）：op 0-1，shadow 0-1 */
+function gAttrs(el){
+  let st = 'cursor:move';
+  if (el.shadow > 0) {
+    const s = el.shadow;
+    st += ';filter:drop-shadow(0 ' + (2 + 4*s).toFixed(1) + 'px ' + (4 + 16*s).toFixed(1) + 'px rgba(0,0,0,' + s.toFixed(2) + '))';
+  }
+  let a = ` style="${st}"`;
+  if (el.op != null && el.op < 1) a += ' opacity="' + el.op + '"';
+  return a;
+}
 function renderImageEl(el){
   const cx = n(el.x + el.w/2), cy = n(el.y + el.h/2);
   const t = el.rot ? ` transform="rotate(${el.rot} ${cx} ${cy})"` : '';
@@ -668,7 +679,7 @@ function renderImageEl(el){
       outline = shapeMarkup(fake, 'stroke');
     }
   }
-  return `<g data-id="${el.id}"${t} style="cursor:move">${inner.replace('<image', '<image' + clipAttr)}${outline}</g>`;
+  return `<g data-id="${el.id}"${t} ${gAttrs(el)}>${inner.replace('<image', '<image' + clipAttr)}${outline}</g>`;
 }
 
 function textMetrics(el){
@@ -699,7 +710,7 @@ function renderTextEl(el){
   const strokeAttr = el.strokeWidth > 0
     ? ` stroke="${el.strokeColor}" stroke-width="${el.strokeWidth}" paint-order="stroke fill"`
     : '';
-  return `<g data-id="${el.id}"${t} style="cursor:move">
+  return `<g data-id="${el.id}"${t} ${gAttrs(el)}>
     <rect x="${n(b.x)}" y="${n(b.y)}" width="${n(b.w)}" height="${n(b.h)}" fill="none" stroke="none" pointer-events="all"/>
     <text x="${n(el.x)}" y="${n(y0)}" font-family="${FONTS[el.font].css}" font-size="${el.size}"
       font-weight="${el.bold ? 'bold' : 'normal'}" font-style="${el.italic ? 'italic' : 'normal'}"
@@ -710,7 +721,7 @@ function renderTextEl(el){
 function renderShapeEl(el){
   const cx = n(el.x + el.w/2), cy = n(el.y + el.h/2);
   const t = el.rot ? ` transform="rotate(${el.rot} ${cx} ${cy})"` : '';
-  return `<g data-id="${el.id}"${t} style="cursor:move">${shapeMarkup(el, 'fill')}</g>`;
+  return `<g data-id="${el.id}"${t} ${gAttrs(el)}>${shapeMarkup(el, 'fill')}</g>`;
 }
 
 function textBBox(el, tm){
@@ -1611,8 +1622,9 @@ function litBuildSection(type, y, opts){
     [0, 103, 206, 309].forEach(px => els.push(T('image', { src: phFramePlaceholder(false, 91, 91), x:LIT_X+px, y, w:91, h:91, mask:'roundrect', rx:10, filter:'none', stroke:'#ffffff', strokeWidth:0, gid:g, groupKind:'litsec', secType:'img4', srcKind:'litimg' })));
   } else if (type === 'text') {
     const align = (opts && opts.align) || 'left';
-    els.push(T('text', { content:'输入文字', x: align === 'center' ? 300 : LIT_X, y, size:17, font:'hei', color:'#2b2140', align, gid:g, groupKind:'litsec', secType:'text' }));
-    h = 24;
+    h = 58;
+    els.push(T('shape', { shape:'roundrect', x:LIT_X, y, w:LIT_W, h, rx:29, fill:'#ffffff', fillOpacity:1, stroke:'#ffffff', strokeWidth:0, gid:g, groupKind:'litsec', secType:'text', container:true }));
+    els.push(T('text', { content:'输入文字', x: align === 'center' ? 300 : LIT_X + 26, y: y + 18, size:17, font:'hei', color:'#2b2140', align, gid:g, groupKind:'litsec', secType:'text' }));
   } else if (type === 'button') {
     h = 58;
     els.push(T('shape', { shape:'roundrect', x:LIT_X, y, w:LIT_W, h, rx:29, fill:'#ffffff', fillOpacity:1, stroke:'#171717', strokeWidth:2, themeKey:'accent', themeApply:'stroke', gid:g, groupKind:'litsec', secType:'button', container:true }));
@@ -1657,6 +1669,17 @@ function litRelayout(sectionsBottom){
   if (f) { f.y = n(sectionsBottom + 28); f.homeY = f.y; }
   scene.h = Math.round((f ? f.y + footH : sectionsBottom) + 64);
 }
+/* 文字板块：底座高度随文字行数自适应，文字垂直居中 */
+function litTextFit(t){
+  if (t.groupKind !== 'litsec' || t.secType !== 'text') return;
+  const pill = scene.elements.find(m => m.gid === t.gid && m.container);
+  if (!pill) return;
+  const tm = textMetrics(t);
+  const ph = Math.max(58, Math.round(tm.h + 36));
+  pill.h = ph; pill.homeH = ph;
+  t.y = pill.y + (ph - tm.h) / 2;
+  t._flowH = tm.h;
+}
 function litAddSection(type, opts){
   const y = Math.round(litSectionsBottom() + LIT_GAP);
   const sec = litBuildSection(type, y, opts);
@@ -1688,19 +1711,32 @@ function litSetIcon(gid, mode){
   }
   nel.homeY = nel.y;
   if (nel.kind !== 'text') nel.homeH = nel.h;
+  nel.op = pill.op != null ? pill.op : 1;
+  nel.shadow = pill.shadow || 0;
   scene.elements.push(nel);
   selectedId = nel.id;
   renderStage(); renderRightPanel();
 }
-/* 右侧面板：板块设置盒（文字对齐 / 按钮文字与图标 / 删除板块） */
+/* 右侧面板：板块设置盒（透明度 / 阴影 / 底色 / 文字对齐 / 按钮图标 / 删除板块） */
 function litSecBox(el){
   if (el.groupKind !== 'litsec') return '';
   const members = scene.elements.filter(m => m.gid === el.gid);
   const secType = el.secType || (members.find(m => m.secType) || {}).secType;
+  const m0 = members.find(m => !m.hidden) || members[0];
+  const opv = Math.round((m0.op != null ? m0.op : 1) * 100);
+  const shv = Math.round((m0.shadow || 0) * 100);
   let html = `<div class="sec"><h4>LitLink 板块</h4>`;
+  html += `<div class="prop-row"><label>透明度</label><input type="range" data-lit-op min="10" max="100" value="${opv}"><span class="val" data-lit-opv>${opv}%</span></div>`;
+  html += `<div class="prop-row"><label>阴影强度</label><input type="range" data-lit-shadow min="0" max="80" value="${shv}"><span class="val" data-lit-shv>${shv}%</span></div>`;
+  const pill = members.find(m => m.container);
+  if (pill && pill.kind === 'shape') {
+    html += `<div class="prop-row"><label>板块底色</label><input type="color" data-lit-fill value="${(pill.fill && pill.fill.length === 7) ? pill.fill : '#ffffff'}"></div>`;
+    if (secType === 'button') html += `<div class="prop-row"><label>描边颜色</label><input type="color" data-lit-stroke value="${(pill.stroke && pill.stroke.length === 7) ? pill.stroke : '#171717'}"></div>`;
+  }
   if (secType === 'text') {
     const t = members.find(m => m.kind === 'text');
     const al = t ? (t.align || 'left') : 'left';
+    html += `<div class="prop-row"><label>文字颜色</label><input type="color" data-lit-color value="${t && t.color && t.color.length === 7 ? t.color : '#2b2140'}"></div>`;
     html += `<div class="prop-row"><label>对齐</label><div class="seg" style="flex:1">
       <button data-lit-align="left" class="${al==='left'?'on':''}">左对齐</button>
       <button data-lit-align="center" class="${al==='center'?'on':''}">居中</button></div></div>`;
@@ -1728,10 +1764,39 @@ function litWireSec(rp, el){
   if (del) del.addEventListener('click', () => deleteSelected());
   rp.querySelectorAll('[data-lit-align]').forEach(b => b.addEventListener('click', () => {
     const al = b.dataset.litAlign;
-    members().forEach(m => { if (m.kind === 'text' && m.secType === 'text') { m.align = al; m.x = al === 'center' ? Math.round(scene.w / 2) : LIT_X; } });
+    members().forEach(m => { if (m.kind === 'text' && m.secType === 'text') { m.align = al; m.x = al === 'center' ? Math.round(scene.w / 2) : LIT_X + 26; } });
     rp.querySelectorAll('[data-lit-align]').forEach(x => x.classList.toggle('on', x === b));
     renderStage();
   }));
+  const opInp = rp.querySelector('[data-lit-op]');
+  if (opInp) opInp.addEventListener('input', () => {
+    const v = +opInp.value / 100;
+    const lab = rp.querySelector('[data-lit-opv]'); if (lab) lab.textContent = opInp.value + '%';
+    members().forEach(m => m.op = v);
+    renderStage();
+  });
+  const shInp = rp.querySelector('[data-lit-shadow]');
+  if (shInp) shInp.addEventListener('input', () => {
+    const v = +shInp.value / 100;
+    const lab = rp.querySelector('[data-lit-shv]'); if (lab) lab.textContent = shInp.value + '%';
+    members().forEach(m => m.shadow = v);
+    renderStage();
+  });
+  const fillInp = rp.querySelector('[data-lit-fill]');
+  if (fillInp) fillInp.addEventListener('input', () => {
+    members().forEach(m => { if (m.kind === 'shape' && m.container) m.fill = fillInp.value; });
+    renderStage();
+  });
+  const strokeInp = rp.querySelector('[data-lit-stroke]');
+  if (strokeInp) strokeInp.addEventListener('input', () => {
+    members().forEach(m => { if (m.kind === 'shape' && m.container) { m.stroke = strokeInp.value; m.strokeWidth = 2; } });
+    renderStage();
+  });
+  const colorInp = rp.querySelector('[data-lit-color]');
+  if (colorInp) colorInp.addEventListener('input', () => {
+    members().forEach(m => { if (m.kind === 'text' && m.secRole !== 'icon') m.color = colorInp.value; });
+    renderStage();
+  });
   const btn = rp.querySelector('[data-lit-btn]');
   if (btn) btn.addEventListener('input', () => {
     members().forEach(m => { if (m.kind === 'text' && m.secRole !== 'icon') m.content = btn.value; });
@@ -2863,6 +2928,7 @@ function wireText(rp, el){
     }
     flowAdjust(el);
     presetFlow(el);
+    if (el.groupKind === 'litsec') { litTextFit(el); litRelayout(litSectionsBottom()); }
     renderStage();
   });
   rp.querySelectorAll('[data-chip2]').forEach(b => b.addEventListener('click', () => insertChip(ta, b.textContent)));
@@ -2870,7 +2936,7 @@ function wireText(rp, el){
     inp.addEventListener('input', () => {
       const k = inp.dataset.p;
       if (k === 'strokeWidth') { el.strokeWidth = +inp.value; const v = rp.querySelector('[data-v=strokeWidth]'); if (v) v.textContent = inp.value; }
-      else if (k === 'size') { el.size = Math.max(8, +inp.value || 8); flowAdjust(el); presetFlow(el); }
+      else if (k === 'size') { el.size = Math.max(8, +inp.value || 8); flowAdjust(el); presetFlow(el); if (el.groupKind === 'litsec') { litTextFit(el); litRelayout(litSectionsBottom()); } }
       else el[k] = inp.value;
       renderStage();
     });
