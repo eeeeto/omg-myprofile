@@ -908,6 +908,8 @@ let stage = document.getElementById('stage');
 function currentTemplate(){ return TEMPLATES.find(t => t.id === baseTemplateId) || TEMPLATES[0]; }
 /* 字段补全：老模板元素 / 旧草稿可能缺少后续新增的属性，选中编辑时会崩溃 */
 function normalizeEl(el){
+  if (el.homeY == null) el.homeY = el.y;
+  if (el.kind !== 'text' && el.homeH == null) el.homeH = el.h;
   const def = el.kind === 'text'
     ? { content:'', font:'hei', size:24, bold:false, italic:false, underline:false,
         color:'#2b2b33', strokeColor:'#ffffff', strokeWidth:0, align:'left' }
@@ -920,8 +922,47 @@ function normalizeEl(el){
 }
 function buildTemplateScene(t){
   const s = t.build();
-  s.elements.forEach(e => { normalizeEl(e); e.locked = true; });
+  s.flow = t.id !== 'custom';
+  s.elements.forEach(e => {
+    normalizeEl(e);
+    if (e.kind === 'text') e._flowH = textMetrics(e).h;
+    e.locked = true;
+  });
   return s;
+}
+/* 流式排版：文字增行/变大后，下方组件自动下移、跨越文字的容器形状自动拉伸；
+   文字减短时向上回收，但不高于初始模板位置（homeY/homeH） */
+function flowAdjust(el){
+  if (!scene || !scene.flow || el.kind !== 'text') return;
+  const h = textMetrics(el).h;
+  const prev = el._flowH == null ? h : el._flowH;
+  el._flowH = h;
+  const delta = Math.round((h - prev) * 10) / 10;
+  if (!delta) return;
+  const bb = bboxOf(el);
+  const oldBottom = el.y + (h - delta);
+  const moved = new Set();
+  scene.elements.forEach(e => {
+    if (e.id === el.id || (e.linkKey && e.linkKey === el.linkKey)) return;
+    const eb = bboxOf(e);
+    if (eb.x + eb.w <= bb.x + 1 || eb.x >= bb.x + bb.w - 1) return; // 水平无交集
+    // 容器形状：纵向跨住文字旧底边 → 随文字拉伸/收缩高度
+    if (e.kind === 'shape' && eb.y <= el.y + 2 && eb.y + eb.h >= oldBottom) {
+      e.h = delta > 0 ? n(e.h + delta) : Math.max(n(e.h + delta), e.homeH || 16);
+      moved.add(e.id);
+      return;
+    }
+    // 位于文字旧底边之下的元素 → 整体平移（编组成员一起动）
+    if (eb.y >= oldBottom - 0.5) {
+      const group = e.gid ? scene.elements.filter(m => m.gid === e.gid) : [e];
+      group.forEach(m => {
+        if (moved.has(m.id)) return;
+        moved.add(m.id);
+        m.y = delta > 0 ? n(m.y + delta)
+          : n(Math.max(m.y + delta, m.homeY != null ? m.homeY : m.y + delta));
+      });
+    }
+  });
 }
 function getSel(){ return scene.elements.find(e => e.id === selectedId) || null; }
 
@@ -978,6 +1019,11 @@ function overlaySVG(){
 }
 
 function addElements(els){
+  els.forEach(e => {
+    if (e.homeY == null) e.homeY = e.y;
+    if (e.kind === 'text' && e._flowH == null) e._flowH = textMetrics(e).h;
+    if (e.kind !== 'text' && e.homeH == null) e.homeH = e.h;
+  });
   scene.elements.push(...els);
   selectedId = els[els.length - 1].id;
   renderStage(); renderRightPanel();
@@ -1122,10 +1168,12 @@ function onDragEnd(){
   if (drag) {
     const moved = lastPt ? Math.hypot(lastPt.x - drag.p0.x, lastPt.y - drag.p0.y) : 0;
     const el = drag.el;
+    const wasScale = drag.mode === 'scale';
     drag = null;
     lastPt = null;
     window.removeEventListener('pointermove', onDragMove);
     window.removeEventListener('pointerup', onDragEnd);
+    if (el.kind === 'text' && wasScale) flowAdjust(el); // 缩放改字号后同样让位下方组件
     renderStage(); renderRightPanel();
     if (moved < 6) doClickAction(el);
     return;
@@ -1567,8 +1615,9 @@ function wireText(rp, el){
   ta.addEventListener('input', () => {
     el.content = ta.value;
     if (el.linkKey) {
-      scene.elements.forEach(x => { if (x.linkKey === el.linkKey && x.id !== el.id) x.content = ta.value; });
+      scene.elements.forEach(x => { if (x.linkKey === el.linkKey && x.id !== el.id) { x.content = ta.value; if (x._flowH != null) x._flowH = textMetrics(x).h; } });
     }
+    flowAdjust(el);
     renderStage();
   });
   rp.querySelectorAll('[data-chip2]').forEach(b => b.addEventListener('click', () => insertChip(ta, b.textContent)));
@@ -1576,7 +1625,7 @@ function wireText(rp, el){
     inp.addEventListener('input', () => {
       const k = inp.dataset.p;
       if (k === 'strokeWidth') { el.strokeWidth = +inp.value; const v = rp.querySelector('[data-v=strokeWidth]'); if (v) v.textContent = inp.value; }
-      else if (k === 'size') el.size = Math.max(8, +inp.value || 8);
+      else if (k === 'size') { el.size = Math.max(8, +inp.value || 8); flowAdjust(el); }
       else el[k] = inp.value;
       renderStage();
     });
