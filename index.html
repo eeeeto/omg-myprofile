@@ -864,8 +864,8 @@ const TEMPLATES = [
         T('text', { content:'0 帖子', x:222, y:40, size:12, font:'hei', color:'#536471' }),
         T('image', { src: phBanner(hexMix('#f27ba9','#ffffff',0.45), '#f27ba9'), x:182, y:56, w:380, h:118, mask:'roundrect', rx:12, filter:'none', stroke:'#ffffff', strokeWidth:0, themeKey:'accent', srcKind:'banner' }),
         T('image', { src: phAvatar('🌷','#f9c1d9','#f27ba9'), x:198, y:126, w:92, h:92, mask:'circle', filter:'none', stroke:'#ffffff', strokeWidth:5, themeKey:'accent', srcKind:'avatar', srcLetter:'🌷' }),
-        T('shape', { shape:'roundrect', x:424, y:146, w:116, h:32, rx:16, fill:'#ffffff', fillOpacity:1, stroke:'#cfd9de', strokeWidth:1.2 }),
-        T('text', { content:'编辑个人资料', x:482, y:154, size:12, bold:true, font:'hei', color:'#0f1419', align:'center' }),
+        T('shape', { shape:'roundrect', x:424, y:156, w:116, h:32, rx:16, fill:'#ffffff', fillOpacity:1, stroke:'#cfd9de', strokeWidth:1.2 }),
+        T('text', { content:'编辑个人资料', x:482, y:164, size:12, bold:true, font:'hei', color:'#0f1419', align:'center' }),
         T('text', { content:'你的名字', x:198, y:234, size:20, bold:true, font:'hei', color:'#0f1419', linkKey:'name' }),
         T('shape', { shape:'circle', x:292, y:238, w:18, h:18, fill:'#1d9bf0', fillOpacity:1, stroke:'#1d9bf0', strokeWidth:0, themeKey:'accent', themeApply:'fill' }),
         T('text', { content:'✓', x:301, y:240, size:12, bold:true, font:'hei', color:'#ffffff', align:'center' }),
@@ -974,7 +974,7 @@ const TEMPLATES = [
         els.push(T('text', { content: hlLabels[i], x: 54 + i*80, y:340, size:12, font:'hei', color:'#666666', align:'center' }));
       }
       for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
-        els.push(T('shape', { shape:'roundrect', x:24 + c*190, y:396 + r*190, w:180, h:180, rx:12, fill:'#e9e9eb', fillOpacity:1, stroke:'#e9e9eb', strokeWidth:0 }));
+        els.push(T('image', { src: phFramePlaceholder(false, 180, 180), x:24 + c*190, y:396 + r*190, w:180, h:180, mask:'roundrect', rx:12, filter:'none', stroke:'#ffffff', strokeWidth:0, srcKind:'igPost' }));
       }
       s.elements = els;
       return s;
@@ -1494,6 +1494,7 @@ function makeBubblePreset(side, fill, text, textColor){
   const y = nextBubbleY(h);
   const x = side === 'left' ? 82 : scene.w - 82 - w;
   addElements([
+    makeImage({ src: phAvatar(side === 'left' ? '🌸' : '🌷'), x: side === 'left' ? x - 58 : x + w + 16, y: y + 4, w: 42, h: 42, mask: 'circle', filter: 'none', stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'bubble', srcKind: 'avatar', srcLetter: side === 'left' ? '🌸' : '🌷' }),
     makeShape('roundrect', { x, y, w, h, rx: 10, fill, fillOpacity: 1,
       stroke: side === 'left' ? '#e2e2e5' : fill, strokeWidth: side === 'left' ? 1 : 0,
       gid: g, groupKind: 'bubble', colorRole: 'primary', container: true }),
@@ -1624,7 +1625,7 @@ function litBuildSection(type, y, opts){
     const align = (opts && opts.align) || 'left';
     h = 58;
     els.push(T('shape', { shape:'roundrect', x:LIT_X, y, w:LIT_W, h, rx:14, fill:'#ffffff', fillOpacity:1, stroke:'#ffffff', strokeWidth:0, gid:g, groupKind:'litsec', secType:'text', container:true }));
-    els.push(T('text', { content:'输入文字', x: align === 'center' ? 300 : LIT_X + 26, y: y + 18, size:17, font:'hei', color:'#2b2140', align, gid:g, groupKind:'litsec', secType:'text' }));
+    els.push(T('text', { content:'输入文字', x: align === 'center' ? 300 : LIT_X + 26, y: y + 18, size:17, font:'hei', color:'#2b2140', align, gid:g, groupKind:'litsec', secType:'text', locked:true }));
   } else if (type === 'button') {
     h = 58;
     els.push(T('shape', { shape:'roundrect', x:LIT_X, y, w:LIT_W, h, rx:14, fill:'#ffffff', fillOpacity:1, stroke:'#ffffff', strokeWidth:0, gid:g, groupKind:'litsec', secType:'button', container:true }));
@@ -1717,10 +1718,12 @@ function litSetIcon(gid, mode){
   selectedId = nel.id;
   renderStage(); renderRightPanel();
 }
-/* 旧草稿/模板迁移：胶囊圆角统一为 14，按钮板块去描边 */
+/* 旧草稿/模板迁移：胶囊圆角统一为 14，按钮板块去描边，文字板块文字锁定 */
 function litMigrate(sc){
   (sc || scene).elements.forEach(e => {
-    if (e.groupKind !== 'litsec' || e.kind !== 'shape' || !e.container || e.shape !== 'roundrect') return;
+    if (e.groupKind !== 'litsec') return;
+    if (e.kind === 'text' && e.secType === 'text') e.locked = true;
+    if (e.kind !== 'shape' || !e.container || e.shape !== 'roundrect') return;
     if (e.secType === 'button') { e.strokeWidth = 0; e.stroke = '#ffffff'; delete e.themeKey; delete e.themeApply; }
     if ((e.secType === 'button' || e.secType === 'text') && e.rx > 14) e.rx = 14;
   });
@@ -1908,8 +1911,9 @@ function buildTemplateScene(t){
   s.elements.forEach(e => {
     normalizeEl(e);
     if (e.kind === 'text') e._flowH = textMetrics(e).h;
-    /* LitLink 板块需可拖动/删除，其余模板元素保持锁定 */
+    /* LitLink 板块需可拖动/删除，其余模板元素保持锁定；文字板块的文字默认锁定 */
     e.locked = !(s.litMode && e.groupKind === 'litsec');
+    if (s.litMode && e.kind === 'text' && e.secType === 'text') e.locked = true;
   });
   if (s.litMode) litMigrate(s);
   return s;
@@ -2604,6 +2608,12 @@ function replaceImage(el){
     const opts = el.groupKind === 'frame' ? {} : { lock: true, ratio: el.w / el.h };
     readImageFile(f, 1400, (dataURL, dims) => {
       el.src = dataURL;
+      /* 头像同步：同字母标记的头像（同一人）全部跟随换图 */
+      if (el.srcKind === 'avatar' && el.srcLetter) {
+        scene.elements.forEach(x => {
+          if (x !== el && x.srcKind === 'avatar' && x.srcLetter === el.srcLetter) x.src = dataURL;
+        });
+      }
       if (el.groupKind === 'frame' && dims) fitFrameToImage(el, dims.w, dims.h);
       renderStage();
       toast('图片已更换');
