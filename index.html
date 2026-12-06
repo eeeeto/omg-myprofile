@@ -380,6 +380,7 @@ const UI_ICONS = {
   moon:    'M21 12.79A9 9 0 1 1 11.21 3A7 7 0 0 0 21 12.79z',
   music:   'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0zM21 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0z',
   camera:  'M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM14.5 13.5a2.5 2.5 0 1 0-5 0a2.5 2.5 0 1 0 5 0',
+  chat:    'M21 11.5a8.5 8.5 0 0 1-8.5 8.5a8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z',
   droplet: 'M12 2.69l5.86 5.86a8 8 0 1 1-11.72 0z',
 };
 function icon(name, cls){
@@ -430,6 +431,46 @@ const LOGO_MUSIC = 'M20 78 a15 11 0 1 0 30 0 a15 11 0 1 0 -30 0 Z M45 20 h7 v58 
 const LOGO_CAMERA = 'M12 32 a9 9 0 0 1 9-9 h13 l8-10 h16 l8 10 h13 a9 9 0 0 1 9 9 v33 a9 9 0 0 1 -9 9 h-58 a9 9 0 0 1 -9-9 Z M50 37 a16 16 0 1 0 0.1 0 Z';
 const LOGO_CHAT = 'M22 18 H78 A12 12 0 0 1 90 30 V58 A12 12 0 0 1 78 70 H48 L26 88 L31 70 H22 A12 12 0 0 1 10 58 V30 A12 12 0 0 1 22 18 Z M34 42 a6 6 0 1 0 0.1 0 Z M50 42 a6 6 0 1 0 0.1 0 Z M66 42 a6 6 0 1 0 0.1 0 Z';
 const LOGO_BOLT = 'M56 5 L23 55 H44 L37 95 L77 42 H54 Z';
+/* 手机状态栏 / 应用 UI 矢量图标（vb 24） */
+const TORCH_D = 'M8 1h8v3.5l-2.5 4V20a1.5 1.5 0 0 1-3 0V8.5L8 4.5V1z M11.5 10.5a1 1 0 0 1 1 1v4a1 1 0 0 1-2 0v-4a1 1 0 0 1 1-1z';
+const GEAR_D = 'M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33a1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z';
+const CROWN_D = 'M3 16.5 L4.6 7.5 L9 11 L12 4.5 L15 11 L19.4 7.5 L21 16.5 Z M3.5 18.5 h17 v2.2 h-17 Z';
+const SEND_D = 'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z';
+const PENCIL_D = 'M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z';
+const BOOK_D = 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z';
+const GLOBE_D = 'M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10a15.3 15.3 0 0 1-4 10a15.3 15.3 0 0 1-4-10a15.3 15.3 0 0 1 4-10z';
+const SMILE_D = 'M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zM8 14s1.5 2 4 2s4-2 4-2M9 9h.01M15 9h.01';
+const CLOCK_D = 'M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zM12 6v6l4 2';
+const CHAT_D = 'M21 11.5a8.5 8.5 0 0 1-8.5 8.5a8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z';
+const HEART_O_D = 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z';
+const CHEV_R_D = 'M9 18l6-6-6-6';
+const CHEV_L_D = 'M15 18l-6-6 6-6';
+const WIFI_D = 'M3 10 A16 16 0 0 1 25 10 M7.5 14.5 A10 10 0 0 1 20.5 14.5';
+/* 路径图标快速创建（stroke 或 fill） */
+function pathIcon(x, y, w, h, d, color, opts){
+  opts = opts || {};
+  return T('shape', Object.assign({
+    shape: 'path', x, y, w, h, d, vb: 24,
+    fill: opts.stroke ? 'none' : color, fillOpacity: 1,
+    stroke: opts.stroke ? color : color, strokeWidth: opts.stroke ? (opts.sw || 2.2) : 0,
+  }, opts.over || {}));
+}
+/* 手机状态栏（时间或运营商 + 信号/电量矢量图标），元素自动带锁定模板标记 */
+function statusBarPush(els, opts){
+  const W = opts.w || 540, y = opts.y || 30, c = opts.color || '#3a3a3e';
+  if (opts.time) els.push(T('text', { content: opts.time, x: 26, y, size: 16, bold: true, font: 'hei', color: c }));
+  if (opts.carrier) els.push(T('text', { content: opts.carrier, x: 26, y, size: 14, bold: true, font: 'hei', color: c }));
+  const rEdge = W - 22;
+  els.push(T('shape', { shape:'roundrect', x: rEdge-27, y: y+2, w: 25, h: 13, rx: 4, fill:'none', fillOpacity:1, stroke: c, strokeWidth: 1.6 }));
+  els.push(T('shape', { shape:'roundrect', x: rEdge-24.5, y: y+4.2, w: 16, h: 8.6, rx: 2, fill: c, fillOpacity:1, stroke: c, strokeWidth: 0 }));
+  els.push(T('shape', { shape:'roundrect', x: rEdge-0.5, y: y+5.5, w: 3, h: 6, rx: 1.5, fill: c, fillOpacity:1, stroke: c, strokeWidth: 0 }));
+  const wx = rEdge - 42;
+  els.push(T('shape', { shape:'path', x: wx, y: y+1, w: 22, h: 13, fill:'none', fillOpacity:1, stroke: c, strokeWidth: 2.2, d: WIFI_D, vb: 28 }));
+  els.push(T('shape', { shape:'circle', x: wx+8, y: y+13, w: 6, h: 6, fill: c, fillOpacity:1, stroke: c, strokeWidth: 0 }));
+  const sx = rEdge - 76;
+  [5,8,11,14].forEach((bh, i) => els.push(T('shape', { shape:'roundrect', x: sx + i*6.5, y: y+15-bh, w: 4, h: bh, rx: 1.5, fill: c, fillOpacity:1, stroke: c, strokeWidth: 0 })));
+  return els;
+}
 
 const SHAPE_LIST = [
   { id:'circle',    name:'圆形' },
@@ -554,7 +595,8 @@ function shapeMarkup(el, mode){ // mode: 'fill' | 'clip' | 'stroke'
       return `<path d="${HEART_D}" transform="translate(${n(x)},${n(y)}) scale(${n(w/100)},${n(h/90)})" ${attrs(mode==='stroke'?null:el.fill, commonStroke)} vector-effect="non-scaling-stroke"/>`;
     case 'path': {
       const vb = el.vb || 100;
-      return `<path d="${el.d}" transform="translate(${n(x)},${n(y)}) scale(${n(w/vb)},${n(h/vb)})" ${attrs(mode==='stroke'?null:el.fill, commonStroke)} vector-effect="non-scaling-stroke"/>`;
+      const fr = el.fillRule ? ` fill-rule="${el.fillRule}"` : '';
+      return `<path d="${el.d}" transform="translate(${n(x)},${n(y)}) scale(${n(w/vb)},${n(h/vb)})" ${attrs(mode==='stroke'?null:el.fill, commonStroke)}${fr} vector-effect="non-scaling-stroke"/>`;
     }
     case 'gradient': {
       const g = el.grad || { c1:'#ff9a9e', c2:'#a18cd1', angle:0 };
@@ -693,13 +735,24 @@ function svgInner(scene){
   s += bgRect(scene);
   if (scene.bgImage && scene.bgImage.src) {
     const src = scene.bgImage.src;
-    s += `<image href="${src}" xlink:href="${src}" x="0" y="0" width="${scene.w}" height="${scene.h}" preserveAspectRatio="xMidYMid slice"/>`;
-    const m = scene.bgMask;
-    if (m && m.opacity > 0) {
-      s += `<rect x="0" y="0" width="${scene.w}" height="${scene.h}" fill="${m.color}" fill-opacity="${m.opacity}"/>`;
+    if (scene.bgBanner) {
+      /* 头图模式：背景图只占上部区域 */
+      const bh = Math.round(scene.h * 0.4);
+      s += `<image href="${src}" xlink:href="${src}" x="0" y="0" width="${scene.w}" height="${bh}" preserveAspectRatio="xMidYMid slice"/>`;
+      const m = scene.bgMask;
+      if (m && m.opacity > 0) {
+        s += `<rect x="0" y="0" width="${scene.w}" height="${bh}" fill="${m.color}" fill-opacity="${m.opacity}"/>`;
+      }
+    } else {
+      s += `<image href="${src}" xlink:href="${src}" x="0" y="0" width="${scene.w}" height="${scene.h}" preserveAspectRatio="xMidYMid slice"/>`;
+      const m = scene.bgMask;
+      if (m && m.opacity > 0) {
+        s += `<rect x="0" y="0" width="${scene.w}" height="${scene.h}" fill="${m.color}" fill-opacity="${m.opacity}"/>`;
+      }
     }
   }
   for (const el of scene.elements) {
+    if (el.hidden) continue;
     if (el.kind === 'shape') s += renderShapeEl(el);
     else if (el.kind === 'image') s += renderImageEl(el);
     else if (el.kind === 'text') s += renderTextEl(el);
@@ -904,6 +957,163 @@ const TEMPLATES = [
       return s;
     },
   },
+  {
+    id: 'lockscreen', name: 'iPhone锁屏', tag: 'iOS 锁屏风格 · 手机 9:16', ratio: '9:16',
+    build(){
+      const s = blankScene('#fdfdfd');
+      s.templateRatio = '9:16';
+      s.lockedRatio = '9:16';
+      const els = [];
+      statusBarPush(els, { w: 540, y: 30, color: '#3a3a3e', carrier: '中国联通' });
+      /* 日期与时间（点击即可修改） */
+      els.push(T('text', { content:'9月15日周二 · 丙午年八月初五', x:270, y:120, size:25, bold:true, font:'hei', color:'#7c7c80', align:'center' }));
+      els.push(T('text', { content:'12:16', x:270, y:152, size:150, bold:true, font:'hei', color:'#5b5b60', align:'center' }));
+      /* 底部：手电筒 / 相机 快捷钮 + Home 条 */
+      els.push(T('shape', { shape:'circle', x:52, y:826, w:76, h:76, fill:'#e7e7ea', fillOpacity:1, stroke:'#dcdce0', strokeWidth:1 }));
+      els.push(T('shape', { shape:'path', x:74, y:842, w:28, h:44, fill:'#3a3a3e', fillOpacity:1, stroke:'#3a3a3e', strokeWidth:0, d:TORCH_D, vb:24, fillRule:'evenodd' }));
+      els.push(T('shape', { shape:'circle', x:412, y:826, w:76, h:76, fill:'#e7e7ea', fillOpacity:1, stroke:'#dcdce0', strokeWidth:1 }));
+      els.push(T('shape', { shape:'path', x:432, y:848, w:36, h:32, fill:'#3a3a3e', fillOpacity:1, stroke:'#3a3a3e', strokeWidth:0, d:LOGO_CAMERA, vb:100, fillRule:'evenodd' }));
+      els.push(T('shape', { shape:'roundrect', x:200, y:934, w:140, h:5, rx:2.5, fill:'#3a3a3e', fillOpacity:1, stroke:'#3a3a3e', strokeWidth:0 }));
+      s.elements = els;
+      return s;
+    },
+  },
+  {
+    id: 'chat', name: '发消息模拟', tag: '聊天气泡 · 微信风格 · 手机 9:16', ratio: '9:16',
+    build(){
+      const s = blankScene('#ededed');
+      s.templateRatio = '9:16';
+      s.lockedRatio = '9:16';
+      s.theme = { accent: '#95ec69', bg: '#ededed', labels: { accent: '气泡主色', bg: '聊天背景' } };
+      const els = [];
+      /* 顶部导航 */
+      els.push(T('shape', { shape:'rect', x:0, y:0, w:540, h:98, fill:'#ffffff', fillOpacity:1, stroke:'#ffffff', strokeWidth:0 }));
+      statusBarPush(els, { w: 540, y: 28, color: '#3a3a3e', time: '20:15' });
+      els.push(pathIcon(20, 62, 22, 22, CHEV_L_D, '#3a3a3e', { stroke: true }));
+      els.push(T('text', { content:'对方昵称', x:270, y:64, size:18, bold:true, font:'hei', color:'#1c1c1e', align:'center' }));
+      els.push(T('text', { content:'···', x:490, y:62, size:20, bold:true, font:'hei', color:'#3a3a3e' }));
+      els.push(T('shape', { shape:'rect', x:0, y:98, w:540, h:1, fill:'#dcdce0', fillOpacity:1, stroke:'#dcdce0', strokeWidth:0 }));
+      /* 时间分隔 */
+      els.push(T('text', { content:'中午 12:30', x:270, y:128, size:12, font:'hei', color:'#9a9aa0', align:'center' }));
+      /* 左气泡（头像 + 白色气泡，编组可改色/圆角） */
+      els.push(T('image', { src: phAvatar('🌸'), x:24, y:168, w:42, h:42, mask:'circle', filter:'none', stroke:'#ffffff', strokeWidth:0, srcKind:'avatar', srcLetter:'🌸' }));
+      const g1 = uid();
+      els.push(T('shape', { shape:'roundrect', x:82, y:164, w:200, h:50, rx:10, fill:'#ffffff', fillOpacity:1, stroke:'#e2e2e5', strokeWidth:1, gid:g1, groupKind:'bubble', colorRole:'primary', container:true }));
+      els.push(T('text', { content:'你好呀，最近怎么样？', x:98, y:178, size:15, font:'hei', color:'#1c1c1e', gid:g1, groupKind:'bubble' }));
+      /* 右气泡（微信绿） */
+      els.push(T('image', { src: phAvatar('🌷','#f9c1d9','#f27ba9'), x:474, y:250, w:42, h:42, mask:'circle', filter:'none', stroke:'#ffffff', strokeWidth:0, srcKind:'avatar', srcLetter:'🌷' }));
+      const g2 = uid();
+      els.push(T('shape', { shape:'roundrect', x:258, y:246, w:200, h:50, rx:10, fill:'#95ec69', fillOpacity:1, stroke:'#95ec69', strokeWidth:0, gid:g2, groupKind:'bubble', colorRole:'primary', container:true }));
+      els.push(T('text', { content:'还不错！刚出门回来', x:274, y:260, size:15, font:'hei', color:'#1c1c1e', gid:g2, groupKind:'bubble' }));
+      /* 底部输入条 */
+      els.push(T('shape', { shape:'rect', x:0, y:902, w:540, h:58, fill:'#f7f7f8', fillOpacity:1, stroke:'#e2e2e5', strokeWidth:0 }));
+      els.push(T('shape', { shape:'roundrect', x:20, y:914, w:452, h:34, rx:17, fill:'#ffffff', fillOpacity:1, stroke:'#e2e2e5', strokeWidth:1 }));
+      els.push(T('text', { content:'发消息...', x:38, y:922, size:14, font:'hei', color:'#b0b0b6' }));
+      els.push(pathIcon(488, 916, 28, 28, SMILE_D, '#8a8a90', { stroke: true }));
+      s.elements = els;
+      return s;
+    },
+  },
+  {
+    id: 'icity', name: 'icity主页', tag: 'icity 日记风格 · 文字/三图切换 · 手机 9:16', ratio: '9:16',
+    build(){
+      const s = blankScene('#eef0f3');
+      s.templateRatio = '9:16';
+      s.lockedRatio = '9:16';
+      s.theme = { accent: '#6b7fa3', bg: '#eef0f3', labels: { accent: '主题色', bg: '页面底色' } };
+      const els = [];
+      /* 顶部黑色区域 + 状态栏 + 右上图标 */
+      els.push(T('shape', { shape:'rect', x:0, y:0, w:540, h:310, fill:'#0a0a0b', fillOpacity:1, stroke:'#0a0a0b', strokeWidth:0 }));
+      statusBarPush(els, { w: 540, y: 28, color: '#ffffff', time: '18:44' });
+      els.push(pathIcon(24, 64, 24, 24, GEAR_D, '#ffffff', { stroke: true, sw: 1.8 }));
+      els.push(T('shape', { shape:'path', x:414, y:64, w:30, h:26, fill:'#f5b52e', fillOpacity:1, stroke:'#f5b52e', strokeWidth:0, d:CROWN_D, vb:24 }));
+      els.push(pathIcon(458, 64, 24, 24, SEND_D, '#ffffff', { stroke: true, sw: 1.8 }));
+      /* 白色资料卡（先画卡片再画头像，保证头像跨在黑/白交界之上） */
+      els.push(T('shape', { shape:'rect', x:0, y:296, w:540, h:330, fill:'#ffffff', fillOpacity:1, stroke:'#ffffff', strokeWidth:0 }));
+      /* 头像（黑底白圈） */
+      els.push(T('image', { src: phAvatar('★','#2c2c2e','#48484a'), x:195, y:225, w:150, h:150, mask:'circle', filter:'none', stroke:'#ffffff', strokeWidth:4, themeKey:'accent', srcKind:'avatar', srcLetter:'★' }));
+      els.push(T('text', { content:'你的昵称', x:270, y:396, size:20, bold:true, font:'hei', color:'#26262a', align:'center' }));
+      els.push(T('text', { content:'你的签名', x:270, y:428, size:15, font:'hei', color:'#5b5b60', align:'center' }));
+      els.push(T('text', { content:'@username', x:270, y:454, size:14, font:'hei', color:'#9a9aa0', align:'center' }));
+      els.push(T('shape', { shape:'roundrect', x:138, y:474, w:158, h:30, rx:15, fill:'#ffffff', fillOpacity:1, stroke:'#c9ccd2', strokeWidth:1.2 }));
+      els.push(T('text', { content:'＋ 我的市民称号', x:217, y:482, size:12, font:'hei', color:'#8a8d94', align:'center' }));
+      els.push(T('shape', { shape:'roundrect', x:308, y:474, w:94, h:30, rx:15, fill:'#ffffff', fillOpacity:1, stroke:'#c9ccd2', strokeWidth:1.2 }));
+      els.push(T('text', { content:'＋ 勋章', x:355, y:482, size:12, font:'hei', color:'#8a8d94', align:'center' }));
+      /* 按钮排 */
+      const pill = (x, w) => els.push(T('shape', { shape:'roundrect', x, y:510, w, h:44, rx:22, fill:'#f4f5f7', fillOpacity:1, stroke:'#f4f5f7', strokeWidth:0 }));
+      pill(36, 152); pill(198, 108); pill(316, 108); pill(434, 70);
+      els.push(pathIcon(52, 522, 18, 18, PENCIL_D, '#3a3a3e', { stroke: true, sw: 1.8 }));
+      els.push(T('text', { content:'修改资料', x:78, y:523, size:14, font:'hei', color:'#3a3a3e' }));
+      els.push(T('shape', { shape:'path', x:214, y:522, w:20, h:20, fill:'#3a3a3e', fillOpacity:1, stroke:'#3a3a3e', strokeWidth:0, d:LOGO_CHAT, vb:100, fillRule:'evenodd' }));
+      els.push(T('text', { content:'私信', x:242, y:523, size:14, font:'hei', color:'#3a3a3e' }));
+      els.push(T('shape', { shape:'path', x:332, y:521, w:22, h:19, fill:'#f5b52e', fillOpacity:1, stroke:'#f5b52e', strokeWidth:0, d:CROWN_D, vb:24 }));
+      els.push(T('text', { content:'升级', x:362, y:523, size:14, font:'hei', color:'#3a3a3e' }));
+      els.push(pathIcon(450, 522, 20, 20, GEAR_D, '#3a3a3e', { stroke: true, sw: 1.8 }));
+      /* 统计 */
+      const stats = [['0','关注者'],['0','朋友'],['1','日记'],['1','被喜欢']];
+      stats.forEach((st, i) => {
+        const x = 82 + i * 125;
+        els.push(T('text', { content: st[0], x, y:576, size:17, bold:true, font:'hei', color:'#6b7fa3', align:'center', themeKey:'accent', themeApply:'color' }));
+        els.push(T('text', { content: st[1], x, y:602, size:12, font:'hei', color:'#8a8d94', align:'center' }));
+      });
+      /* 日记卡片：内容可在「文字」与「一排三张图片」间切换（选中后用面板按钮切换） */
+      els.push(T('shape', { shape:'roundrect', x:20, y:634, w:500, h:180, rx:14, fill:'#ffffff', fillOpacity:1, stroke:'#ececf0', strokeWidth:1.5 }));
+      els.push(T('text', { content:'输入内容', x:42, y:654, size:17, bold:true, font:'hei', color:'#3a3a3e', tg:'icityBody', tmode:'text' }));
+      [40, 190, 340].forEach(px => {
+        els.push(T('image', { src: phFramePlaceholder(false, 140, 120), x:px, y:648, w:140, h:120, mask:'roundrect', rx:10, filter:'none', stroke:'#ffffff', strokeWidth:0, tg:'icityBody', tmode:'image', hidden:true, srcKind:'icityPic' }));
+      });
+      els.push(pathIcon(372, 782, 17, 17, HEART_O_D, '#b0b3ba', { stroke: true, sw: 1.8 }));
+      els.push(pathIcon(400, 782, 17, 17, CHAT_D, '#b0b3ba', { stroke: true, sw: 1.8 }));
+      els.push(pathIcon(428, 782, 17, 17, CLOCK_D, '#b0b3ba', { stroke: true, sw: 1.8 }));
+      els.push(T('text', { content:'9秒钟前', x:452, y:784, size:12, font:'hei', color:'#b0b3ba' }));
+      /* 更多日记 / 封存日记 */
+      els.push(T('shape', { shape:'roundrect', x:20, y:822, w:500, h:40, rx:10, fill:'#ffffff', fillOpacity:1, stroke:'#ececf0', strokeWidth:1.5 }));
+      els.push(T('text', { content:'更多日记 1', x:270, y:834, size:13, font:'hei', color:'#8a8d94', align:'center' }));
+      els.push(pathIcon(498, 834, 14, 14, CHEV_R_D, '#b0b3ba', { stroke: true, sw: 2 }));
+      els.push(T('shape', { shape:'roundrect', x:20, y:868, w:500, h:40, rx:10, fill:'#ffffff', fillOpacity:1, stroke:'#ececf0', strokeWidth:1.5 }));
+      els.push(pathIcon(40, 878, 20, 20, BOOK_D, '#5b5b60', { stroke: true, sw: 1.8 }));
+      els.push(T('text', { content:'我封存的日记', x:72, y:880, size:14, font:'hei', color:'#3a3a3e' }));
+      els.push(pathIcon(498, 880, 14, 14, CHEV_R_D, '#b0b3ba', { stroke: true, sw: 2 }));
+      /* 底部导航 */
+      els.push(T('shape', { shape:'rect', x:0, y:908, w:540, h:52, fill:'#ffffff', fillOpacity:1, stroke:'#e2e2e5', strokeWidth:0 }));
+      els.push(pathIcon(56, 922, 24, 24, BOOK_D, '#8a8d94', { stroke: true, sw: 1.8 }));
+      els.push(pathIcon(166, 922, 24, 24, GLOBE_D, '#8a8d94', { stroke: true, sw: 1.8 }));
+      els.push(T('shape', { shape:'roundrect', x:240, y:916, w:60, h:36, rx:18, fill:'#6b7fa3', fillOpacity:1, stroke:'#6b7fa3', strokeWidth:0, themeKey:'accent', themeApply:'fill' }));
+      els.push(pathIcon(258, 923, 22, 22, PENCIL_D, '#ffffff', { stroke: true, sw: 2 }));
+      els.push(pathIcon(350, 922, 24, 24, SMILE_D, '#8a8d94', { stroke: true, sw: 1.8 }));
+      els.push(T('shape', { shape:'circle', x:462, y:918, w:32, h:32, fill:'#111114', fillOpacity:1, stroke:'#111114', strokeWidth:0 }));
+      s.elements = els;
+      return s;
+    },
+  },
+  {
+    id: 'netease', name: '网易云主页', tag: '网易云音乐风格 · 头图/全屏背景 · 手机 9:16', ratio: '9:16',
+    build(){
+      const s = blankScene('#141416');
+      s.templateRatio = '9:16';
+      s.lockedRatio = '9:16';
+      s.bgModeEnabled = true;
+      s.bgBanner = true;
+      s.theme = { accent: '#d33a31', bg: '#141416', labels: { accent: '主题色', bg: '页面底色' } };
+      const els = [];
+      statusBarPush(els, { w: 540, y: 28, color: '#ffffff', time: '20:15' });
+      els.push(T('image', { src: phAvatar('★','#333338','#5a5a60'), x:205, y:76, w:130, h:130, mask:'circle', filter:'none', stroke:'#ffffff', strokeWidth:0, srcKind:'avatar', srcLetter:'★' }));
+      els.push(T('text', { content:'你的昵称', x:270, y:238, size:22, bold:true, font:'hei', color:'#ffffff', align:'center' }));
+      els.push(T('text', { content:'关注 0 · 粉丝 0', x:270, y:272, size:13, font:'hei', color:'#8a8d94', align:'center' }));
+      /* 页签 */
+      els.push(T('text', { content:'动态', x:150, y:306, size:16, bold:true, font:'hei', color:'#ffffff', align:'center' }));
+      els.push(T('text', { content:'播客', x:270, y:306, size:16, font:'hei', color:'#8a8d94', align:'center' }));
+      els.push(T('text', { content:'收藏', x:390, y:306, size:16, font:'hei', color:'#8a8d94', align:'center' }));
+      els.push(T('shape', { shape:'roundrect', x:118, y:332, w:64, h:3, rx:1.5, fill:'#d33a31', fillOpacity:1, stroke:'#d33a31', strokeWidth:0, themeKey:'accent', themeApply:'fill' }));
+      els.push(T('shape', { shape:'rect', x:0, y:348, w:540, h:1, fill:'#2a2a2e', fillOpacity:1, stroke:'#2a2a2e', strokeWidth:0 }));
+      /* 示例文案条目 */
+      els.push(T('text', { content:'把今天循环最多的一首歌记在这里', x:40, y:376, size:15, font:'hei', color:'#e8e8ea' }));
+      els.push(T('text', { content:'1小时前', x:40, y:402, size:11, font:'hei', color:'#8a8d94' }));
+      els.push(T('text', { content:'从左侧「网易云」预设添加歌单条目或文案条目', x:270, y:908, size:12, font:'hei', color:'#6a6a70', align:'center' }));
+      s.elements = els;
+      return s;
+    },
+  },
 ];
 
 function blankScene(bgColor){
@@ -994,6 +1204,13 @@ const PRESETS = [
   { name: '播放器 · 圆盘', cat: '音乐播放器', icon: 'music', catIcon: 'music', apply(){ makePlayerPreset('disc'); } },
   { name: '播放器 · 手机', cat: '音乐播放器', icon: 'music', catIcon: 'music', apply(){ makePlayerPreset('phone'); } },
   { name: '播放器 · 横版', cat: '音乐播放器', icon: 'music', catIcon: 'music', apply(){ makePlayerPreset('wide'); } },
+  { name: '消息 · 左侧', cat: '聊天', icon: 'chat', catIcon: 'chat', apply(){ makeBubblePreset('left', '#ffffff', '你好呀！'); } },
+  { name: '消息 · 右侧', cat: '聊天', icon: 'chat', catIcon: 'chat', apply(){ makeBubblePreset('right', '#95ec69', '这是一条消息'); } },
+  { name: '消息 · 右侧蓝色', cat: '聊天', icon: 'chat', catIcon: 'chat', apply(){ makeBubblePreset('right', '#1d9bf0', '这是一条消息', '#ffffff'); } },
+  { name: '微信消息对', cat: '聊天', icon: 'chat', catIcon: 'chat', apply(){ makeBubblePreset('left', '#ffffff', '在吗？'); makeBubblePreset('right', '#95ec69', '在的，怎么了？'); } },
+  { name: '歌单条目', cat: '网易云', icon: 'music', catIcon: 'music', apply(){ makeNmPlaylist(); } },
+  { name: '文案条目', cat: '网易云', icon: 'music', catIcon: 'music', apply(){ makeNmText(); } },
+  { name: '列表小组件', cat: '小组件', icon: 'box', catIcon: 'box', apply(){ makeListWidget(); } },
 ];
 function applyImageFrame(night){
   const w = Math.round(scene.w * 0.72);
@@ -1142,6 +1359,104 @@ function makePlayerPreset(kind){
   addElements(els);
 }
 
+/* ---------- 聊天气泡预设 ---------- */
+function nextBubbleY(h){
+  const bubbles = scene.elements.filter(m => m.groupKind === 'bubble');
+  if (!bubbles.length) return Math.round(scene.h * 0.32);
+  const bottom = Math.max(...bubbles.map(m => { const b = bboxOf(m); return b.y + b.h; }));
+  return Math.min(Math.round(bottom + 16), scene.h - h - 80);
+}
+function makeBubblePreset(side, fill, text, textColor){
+  const w = 210, h = 50;
+  const g = uid();
+  const y = nextBubbleY(h);
+  const x = side === 'left' ? 82 : scene.w - 82 - w;
+  addElements([
+    makeShape('roundrect', { x, y, w, h, rx: 10, fill, fillOpacity: 1,
+      stroke: side === 'left' ? '#e2e2e5' : fill, strokeWidth: side === 'left' ? 1 : 0,
+      gid: g, groupKind: 'bubble', colorRole: 'primary', container: true }),
+    makeText({ content: text, x: x + 16, y: y + 14, size: 15, font: 'hei', color: textColor || '#1c1c1e', gid: g, groupKind: 'bubble' }),
+  ]);
+}
+
+/* ---------- 网易云条目预设 ---------- */
+function nextNmY(h){
+  const items = scene.elements.filter(m => m.groupKind === 'nmEntry');
+  if (!items.length) return 380;
+  const bottom = Math.max(...items.map(m => { const b = bboxOf(m); return b.y + b.h; }));
+  return Math.min(Math.round(bottom + 20), scene.h - h - 60);
+}
+function makeNmPlaylist(){
+  const cw = 96, h = 110;
+  const g = uid();
+  const y = nextNmY(h);
+  const x = Math.round(scene.w * 0.04);
+  addElements([
+    makeImage({ src: phCover('#4a4a52','#6d6d76'), x, y, w: cw, h: cw, mask: 'roundrect', rx: 10, filter: 'none', stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'nmEntry', srcKind: 'nmCover' }),
+    makeText({ content: '歌单名', x: x + cw + 18, y: y + 18, size: 16, bold: true, font: 'hei', color: '#f0f0f2', gid: g, groupKind: 'nmEntry' }),
+    makeText({ content: '12首 · 播放 345次', x: x + cw + 18, y: y + 48, size: 12, font: 'hei', color: '#8a8d94', gid: g, groupKind: 'nmEntry' }),
+    makeShape('path', { x: scene.w - 52, y: y + 38, w: 16, h: 18, fill: '#a0a0a6', fillOpacity: 1, stroke: '#a0a0a6', strokeWidth: 0, d: ICON_PLAY, vb: 100, gid: g, groupKind: 'nmEntry' }),
+  ]);
+}
+function makeNmText(){
+  const g = uid();
+  const y = nextNmY(60);
+  const x = Math.round(scene.w * 0.074);
+  addElements([
+    makeText({ content: '写点今天的想法...', x, y, size: 15, font: 'hei', color: '#e8e8ea', gid: g, groupKind: 'nmEntry' }),
+    makeText({ content: '刚刚', x, y: y + 26, size: 11, font: 'hei', color: '#8a8d94', gid: g, groupKind: 'nmEntry' }),
+  ]);
+}
+
+/* ---------- 列表小组件预设 ---------- */
+function makeListWidget(){
+  const W = Math.round(Math.min(scene.w * 0.78, 470));
+  const coverH = Math.round((W - 36) * 0.5);
+  const rows = [
+    ['Echo Drift', 'Nova Heart', '1:12'],
+    ['Luna Field', 'Kai Song', '3:45'],
+    ['Quiet Channel', 'River City', '2:08'],
+    ['Starlight Loop', 'Stella Ison', '4:32'],
+    ['Night Drive', 'Blue Hour', '1:56'],
+    ['Paper Waves', 'Moss & Wire', '3:21'],
+  ];
+  const rowH = 50;
+  const H = 36 + coverH + 10 + rows.length * rowH + 8 + 50 + 16;
+  const p = centerPos(W, H);
+  const g = uid();
+  const els = [
+    makeShape('roundrect', { x: p.x, y: p.y, w: W, h: H, rx: 26, fill: '#f5f3f0', fillOpacity: 1, stroke: '#e8e5e0', strokeWidth: 1.5, gid: g, groupKind: 'list', container: true }),
+  ];
+  /* 顶部：三个圆点 + 收起横线 */
+  for (let i = 0; i < 3; i++) {
+    els.push(makeShape('circle', { x: p.x + 20 + i * 13, y: p.y + 16, w: 8, h: 8, fill: '#8f8f94', fillOpacity: 1, stroke: '#8f8f94', strokeWidth: 0, gid: g, groupKind: 'list' }));
+  }
+  els.push(makeShape('roundrect', { x: p.x + W - 46, y: p.y + 19, w: 26, h: 3.5, rx: 1.75, fill: '#c8c5c0', fillOpacity: 1, stroke: '#c8c5c0', strokeWidth: 0, gid: g, groupKind: 'list' }));
+  /* 大封面图（点击替换） */
+  els.push(makeImage({ src: phCover('#9a9aa0', '#6d6d72'), x: p.x + 18, y: p.y + 36, w: W - 36, h: coverH,
+    mask: 'roundrect', rx: 14, filter: 'none', stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'list', srcKind: 'listCover' }));
+  /* 列表行：小圆头像（可换图）+ 标题 + 副标题 + 右侧时长 */
+  const rowY0 = p.y + 36 + coverH + 10;
+  rows.forEach((r, i) => {
+    const ry = rowY0 + i * rowH;
+    els.push(makeImage({ src: phAvatar(String(i + 1).padStart(2, '0'), '#e5e3e0', '#d5d2cd'), x: p.x + 18, y: ry + 7, w: 36, h: 36,
+      mask: 'circle', filter: 'none', stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'list', srcKind: 'listRow' }));
+    els.push(makeText({ content: r[0], x: p.x + 66, y: ry + 8, size: 15, bold: true, font: 'hei', color: '#2c2c30', gid: g, groupKind: 'list' }));
+    els.push(makeText({ content: r[1], x: p.x + 66, y: ry + 29, size: 11.5, font: 'hei', color: '#a09da0', gid: g, groupKind: 'list' }));
+    els.push(makeText({ content: r[2], x: p.x + W - 18, y: ry + 14, size: 12.5, font: 'hei', color: '#8f8f94', align: 'right', gid: g, groupKind: 'list' }));
+  });
+  /* 底部：进度条 + 播放/切歌 + 时间 */
+  const fy = rowY0 + rows.length * rowH + 8;
+  const tw = Math.round(W * 0.34);
+  els.push(makeShape('roundrect', { x: p.x + 20, y: fy + 16, w: tw, h: 5, rx: 2.5, fill: '#d8d5d0', fillOpacity: 1, stroke: '#d8d5d0', strokeWidth: 0, gid: g, groupKind: 'list' }));
+  els.push(makeShape('roundrect', { x: p.x + 20, y: fy + 16, w: Math.round(tw * 0.4), h: 5, rx: 2.5, fill: '#5a5a60', fillOpacity: 1, stroke: '#5a5a60', strokeWidth: 0, gid: g, groupKind: 'list' }));
+  els.push(makeShape('circle', { x: p.x + 20 + tw + 18, y: fy, w: 40, h: 40, fill: '#ffffff', fillOpacity: 1, stroke: '#e0ddd8', strokeWidth: 1.5, gid: g, groupKind: 'list' }));
+  els.push(playerIcon(ICON_PLAY, p.x + 20 + tw + 31, fy + 11, 14, 16, '#3a3a3e', g));
+  els.push(playerIcon(ICON_FWD, p.x + 20 + tw + 74, fy + 12, 18, 14, '#6d6d72', g));
+  els.push(makeText({ content: '1:23 / 3:45', x: p.x + W - 20, y: fy + 12, size: 12, font: 'hei', color: '#8f8f94', align: 'right', gid: g, groupKind: 'list' }));
+  addElements(els);
+}
+
 const LOGOS = [
   { name:'爱心', d: HEART_D, vb: 100, h: 90, fill:'#ff5c8a' },
   { name:'星星', d: STAR_D,  vb: 100, h: 100, fill:'#ffc93c' },
@@ -1200,7 +1515,7 @@ function flowAdjust(el){
   const oldBottom = el.y + (h - delta);
   const moved = new Set();
   scene.elements.forEach(e => {
-    if (e.id === el.id || (e.linkKey && e.linkKey === el.linkKey)) return;
+    if (e.id === el.id || e.hidden || (e.linkKey && e.linkKey === el.linkKey)) return;
     const eb = bboxOf(e);
     if (eb.x + eb.w <= bb.x + 1 || eb.x >= bb.x + bb.w - 1) return; // 水平无交集
     // 容器形状：纵向跨住文字旧底边 → 随文字拉伸/收缩高度
@@ -1230,7 +1545,7 @@ function presetFlow(el){
   const delta = Math.round((h - prev) * 10) / 10;
   if (!delta) return;
   const oldBottom = el.y + (h - delta);
-  scene.elements.filter(m => m.gid === el.flowGroup).forEach(m => {
+  scene.elements.filter(m => m.gid === el.flowGroup && !m.hidden).forEach(m => {
     if (m.id === el.id) return;
     if (m.container) { m.h = delta > 0 ? n(m.h + delta) : Math.max(n(m.h + delta), m.homeH || 16); return; }
     const mb = bboxOf(m);
@@ -1572,7 +1887,7 @@ function phFramePlaceholder(night, w, h){
     <circle cx="${cx}" cy="${cy - h*0.14}" r="${r}" fill="none" stroke="${fg}" stroke-width="5"/>
     <circle cx="${cx}" cy="${cy - h*0.14}" r="${r*0.5}" fill="none" stroke="${fg}" stroke-width="5"/>
     <text x="${cx}" y="${cy + h*0.22}" font-size="${fs1}" text-anchor="middle" fill="${fg}" font-family="sans-serif">点击上传图片</text>
-    <g transform="translate(${cx - 11},${cy + h*0.22 + fs1 + 10})" fill="none" stroke="${fg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></g>`);
+    <g transform="translate(${cx - 11},${Math.min(cy + h*0.22 + fs1 + 8, h - 32)})" fill="none" stroke="${fg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></g>`);
 }
 
 /* ---------- 图片导入 ---------- */
@@ -1846,11 +2161,16 @@ function noSelPanel(){
   }
   html += `</div>`;
 
-  /* 背景图片 + 遮罩 */
+  /* 背景图片 */
   const bi = scene.bgImage || { src: '' };
   const bm = scene.bgMask || { color: '#000000', opacity: 0 };
-  html += `<div class="sec"><h4>背景图片</h4>
-    <button class="addbtn" id="bg-img-btn">${icon('image')}上传背景图</button>
+  html += `<div class="sec"><h4>背景图片</h4>`;
+  if (scene.bgModeEnabled) {
+    html += `<div class="seg" style="margin-bottom:10px">
+      <button data-bgm="full" class="${!scene.bgBanner ? 'on' : ''}">全屏背景</button>
+      <button data-bgm="banner" class="${scene.bgBanner ? 'on' : ''}">仅头图</button></div>`;
+  }
+  html += `<button class="addbtn" id="bg-img-btn">${icon('image')}上传背景图</button>
     <button class="addbtn" id="bg-img-clear">${icon('close')}清除背景图</button></div>`;
   html += `<div class="sec"><h4>背景遮罩</h4>
     <div class="prop-row"><label>遮罩颜色</label><input type="color" id="mask-color" value="${/^#[0-9a-fA-F]{6}$/.test(bm.color)?bm.color:'#000000'}"></div>
@@ -1871,6 +2191,10 @@ function noSelPanel(){
 }
 function wireNoSel(rp){
   rp.querySelectorAll('[data-ratio]').forEach(b => b.addEventListener('click', () => setRatio(b.dataset.ratio)));
+  rp.querySelectorAll('[data-bgm]').forEach(b => b.addEventListener('click', () => {
+    scene.bgBanner = b.dataset.bgm === 'banner';
+    renderStage(); renderRightPanel();
+  }));
   rp.querySelectorAll('[data-bg]').forEach(b => b.addEventListener('click', () => {
     scene.bg.type = b.dataset.bg; renderStage(); renderRightPanel();
   }));
@@ -1997,11 +2321,13 @@ function imagePanel(el){
     <option value="blur"${el.filter==='blur'?' selected':''}>模糊</option></select></div>`;
   html += `<div class="prop-row"><label>描边颜色</label><input type="color" data-p="stroke" value="${el.stroke.length===7?el.stroke:'#ffffff'}"></div>`;
   html += `<div class="prop-row"><label>描边粗细</label><input type="range" data-p="strokeWidth" min="0" max="24" step="0.5" value="${el.strokeWidth}"><span class="val" data-v="strokeWidth">${el.strokeWidth}</span></div>`;
+  html += tgBtnHTML(el);
   html += `</div>` + layerBtns(el);
   return html;
 }
 function wireImage(rp, el){
   wireLayer(rp, el);
+  wireTgToggle(rp, el);
   rp.querySelector('[data-act=replace]').addEventListener('click', () => replaceImage(el));
   rp.querySelectorAll('[data-p]').forEach(inp => {
     inp.addEventListener('input', () => {
@@ -2033,11 +2359,29 @@ function textPanel(el){
   html += `<div class="prop-row"><label>描边颜色</label><input type="color" data-p="strokeColor" value="${el.strokeColor.length===7?el.strokeColor:'#ffffff'}"></div>`;
   html += `<div class="prop-row"><label>描边粗细</label><input type="range" data-p="strokeWidth" min="0" max="10" step="0.5" value="${el.strokeWidth}"><span class="val" data-v="strokeWidth">${el.strokeWidth}</span></div>`;
   html += `<div style="font-size:11.5px;color:#9a9aa2;margin-bottom:8px">提示：点击上方装饰预设即可插入文字，回车换行${el.linkKey ? `<br>${icon('link', 'ic h4-ic')} 此文字与页面其他同名位置自动同步` : ''}</div>`;
+  html += tgBtnHTML(el);
   html += `</div>` + layerBtns(el);
   return html;
 }
+/* 内容切换（icity 日记卡：文字 ⇄ 一排图片） */
+function tgBtnHTML(el){
+  if (!el.tg) return '';
+  const target = el.tmode === 'text' ? 'image' : 'text';
+  const label = target === 'image' ? '切换为一排图片' : '切换为文字';
+  return `<div class="prop-row"><button class="btn small" data-act="tg-toggle">${icon('refresh')}${label}</button></div>`;
+}
+function wireTgToggle(rp, el){
+  const btn = rp.querySelector('[data-act=tg-toggle]');
+  if (btn) btn.addEventListener('click', () => {
+    const target = el.tmode === 'text' ? 'image' : 'text';
+    scene.elements.forEach(x => { if (x.tg === el.tg) x.hidden = x.tmode !== target; });
+    renderStage(); renderRightPanel();
+    toast(target === 'image' ? '已切换为图片模式' : '已切换为文字模式');
+  });
+}
 function wireText(rp, el){
   wireLayer(rp, el);
+  wireTgToggle(rp, el);
   const ta = rp.querySelector('#text-input');
   ta.addEventListener('input', () => {
     el.content = ta.value;
