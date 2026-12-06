@@ -382,6 +382,7 @@ const UI_ICONS = {
   camera:  'M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM14.5 13.5a2.5 2.5 0 1 0-5 0a2.5 2.5 0 1 0 5 0',
   chat:    'M21 11.5a8.5 8.5 0 0 1-8.5 8.5a8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z',
   droplet: 'M12 2.69l5.86 5.86a8 8 0 1 1-11.72 0z',
+  list:    'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
 };
 function icon(name, cls){
   return `<svg class="${cls || 'ic'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${UI_ICONS[name] || ''}"/></svg>`;
@@ -446,6 +447,11 @@ const HEART_O_D = 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8
 const CHEV_R_D = 'M9 18l6-6-6-6';
 const CHEV_L_D = 'M15 18l-6-6 6-6';
 const WIFI_D = 'M3 10 A16 16 0 0 1 25 10 M7.5 14.5 A10 10 0 0 1 20.5 14.5';
+/* 备忘录模板图标（vb 24） */
+const SHARE_D = 'M12 3v12M8 6.5L12 2.5l4 4M6 11H5.2A1.7 1.7 0 0 0 3.5 12.7v7.6A1.7 1.7 0 0 0 5.2 22h13.6a1.7 1.7 0 0 0 1.7-1.7v-7.6A1.7 1.7 0 0 0 18.8 11H18';
+const ELLIPSIS_C_D = 'M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zM8 12h.01M12 12h.01M16 12h.01';
+const CHECKLIST_D = 'M5.5 4.3a2.1 2.1 0 1 0 0.01 0M5.5 14.3a2.1 2.1 0 1 0 0.01 0M10.5 5h11M10.5 15h11';
+const PEN_A_D = 'M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zM8.2 15.5L12 7l3.8 8.5M9.7 12.8h4.6';
 /* 路径图标快速创建（stroke 或 fill） */
 function pathIcon(x, y, w, h, d, color, opts){
   opts = opts || {};
@@ -1114,6 +1120,31 @@ const TEMPLATES = [
       return s;
     },
   },
+  {
+    id: 'notes', name: 'iPhone备忘录', tag: 'iOS 备忘录风格 · 手机 9:16', ratio: '9:16',
+    build(){
+      const s = blankScene('#ffffff');
+      s.templateRatio = '9:16';
+      s.lockedRatio = '9:16';
+      s.theme = { accent: '#d0a13c', bg: '#ffffff', labels: { accent: '主题色', bg: '背景色' } };
+      const els = [];
+      /* 顶部导航：返回 + 标题 + 分享 / 更多 */
+      els.push(pathIcon(22, 56, 20, 22, CHEV_L_D, '#d0a13c', { stroke: true, sw: 2.2 }));
+      els.push(T('text', { content:'iCloud 全部备忘录', x:52, y:60, size:17, font:'hei', color:'#d0a13c', themeKey:'accent', themeApply:'color' }));
+      els.push(pathIcon(444, 56, 24, 26, SHARE_D, '#d0a13c', { stroke: true, sw: 2 }));
+      els.push(pathIcon(492, 56, 26, 26, ELLIPSIS_C_D, '#d0a13c', { stroke: true, sw: 1.8 }));
+      els.push(T('shape', { shape:'rect', x:0, y:104, w:540, h:1.2, fill:'#e8e8e8', fillOpacity:1, stroke:'#e8e8e8', strokeWidth:0 }));
+      /* 正文留白（用户自己写） */
+      els.push(T('text', { content:'从左侧「备忘录」预设添加灰底文字或清单', x:270, y:150, size:13, font:'hei', color:'#c4c4c8', align:'center' }));
+      /* 底部工具栏：清单 / 相机 / A字笔 / 新建 */
+      els.push(pathIcon(30, 884, 32, 32, CHECKLIST_D, '#d0a13c', { stroke: true, sw: 2 }));
+      els.push(T('shape', { shape:'path', x:196, y:884, w:32, h:32, fill:'#d0a13c', fillOpacity:1, stroke:'#d0a13c', strokeWidth:0, d:LOGO_CAMERA, vb:100, fillRule:'evenodd', themeKey:'accent', themeApply:'fill' }));
+      els.push(pathIcon(312, 884, 32, 32, PEN_A_D, '#d0a13c', { stroke: true, sw: 1.8 }));
+      els.push(pathIcon(478, 884, 30, 30, UI_ICONS.edit, '#d0a13c', { stroke: true, sw: 2 }));
+      s.elements = els;
+      return s;
+    },
+  },
 ];
 
 function blankScene(bgColor){
@@ -1211,6 +1242,8 @@ const PRESETS = [
   { name: '歌单条目', cat: '网易云', icon: 'music', catIcon: 'music', apply(){ makeNmPlaylist(); } },
   { name: '文案条目', cat: '网易云', icon: 'music', catIcon: 'music', apply(){ makeNmText(); } },
   { name: '列表小组件', cat: '小组件', icon: 'box', catIcon: 'box', apply(){ makeListWidget(); } },
+  { name: '灰底文字', cat: '备忘录', icon: 'type', catIcon: 'list', apply(){ makeGrayText(); } },
+  { name: '清单列表', cat: '备忘录', icon: 'list', catIcon: 'list', apply(){ makeChecklist(); } },
 ];
 function applyImageFrame(night){
   const w = Math.round(scene.w * 0.72);
@@ -1408,6 +1441,41 @@ function makeNmText(){
   ]);
 }
 
+/* ---------- 备忘录预设：灰底文字 / 清单列表 ---------- */
+function presetStackY(kind, h, def){
+  const items = scene.elements.filter(m => m.groupKind === kind && !m.hidden);
+  if (!items.length) return def;
+  const bottom = Math.max(...items.map(m => { const b = bboxOf(m); return b.y + b.h; }));
+  return Math.min(Math.round(bottom + 16), scene.h - h - 40);
+}
+function makeGrayText(){
+  const W = Math.round(scene.w * 0.78);
+  const probe = makeText({ content:'输入文字', x:0, y:0, size:19, bold:true, font:'hei', color:'#2c2c30', w: W - 44 });
+  const H = Math.round(textMetrics(probe).h + 34);
+  const x = Math.round(scene.w * 0.08);
+  const y = presetStackY('grayText', H, Math.round(scene.h * 0.24));
+  const g = uid();
+  addElements([
+    makeShape('roundrect', { x, y, w: W, h: H, rx: 10, fill:'#ececee', fillOpacity:1, stroke:'#ececee', strokeWidth:0, gid:g, groupKind:'grayText', container:true }),
+    makeText({ content:'输入文字', x: x + 22, y: y + 17, size:19, bold:true, font:'hei', color:'#2c2c30', w: W - 44, gid:g, groupKind:'grayText', flowGroup:g }),
+  ]);
+}
+function makeChecklist(){
+  const x = Math.round(scene.w * 0.08);
+  let y = presetStackY('checkRow', 40, Math.round(scene.h * 0.3));
+  const texts = ['待办事项 1', '待办事项 2', '待办事项 3'];
+  const els = [];
+  texts.forEach(t => {
+    const probe = makeText({ content: t, x:0, y:0, size:16, font:'hei', color:'#2c2c30', w: scene.w * 0.72 });
+    const rh = Math.max(22, Math.round(textMetrics(probe).h));
+    const g = uid();
+    els.push(makeShape('circle', { x, y: y + 2, w: 17, h: 17, fill:'none', fillOpacity:1, stroke:'#b8b8bc', strokeWidth:2, gid:g, groupKind:'checkRow' }));
+    els.push(makeText({ content: t, x: x + 30, y, size:16, font:'hei', color:'#2c2c30', w: scene.w * 0.72, gid:g, groupKind:'checkRow' }));
+    y += rh + 22;
+  });
+  addElements(els);
+}
+
 /* ---------- 列表小组件预设 ---------- */
 function makeListWidget(){
   const W = Math.round(Math.min(scene.w * 0.78, 470));
@@ -1592,17 +1660,22 @@ function fitStage(){
   stage.style.height = Math.round(scene.h * scale) + 'px';
 }
 function overlaySVG(){
+  /* 拖动吸附辅助线 */
+  let guide = '';
+  if (drag && drag.mode === 'move' && drag.snapX != null) {
+    guide = `<line x1="${drag.snapX}" y1="0" x2="${drag.snapX}" y2="${scene.h}" stroke="#4c8dff" stroke-width="1.4" stroke-dasharray="7 5" pointer-events="none"/>`;
+  }
   const el = getSel();
-  if (!el) return '';
+  if (!el) return guide;
   const b = bboxOf(el);
   const cx = b.x + b.w/2, cy = b.y + b.h/2;
   const t = el.rot ? ` transform="rotate(${el.rot} ${cx} ${cy})"` : '';
   if (el.locked) {
-    return `<g id="sel-overlay"${t}>
+    return guide + `<g id="sel-overlay"${t}>
       <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="none" stroke="#b9b9c2" stroke-width="1.5" stroke-dasharray="4 4" pointer-events="none" vector-effect="non-scaling-stroke"/>
     </g>`;
   }
-  return `<g id="sel-overlay"${t}>
+  return guide + `<g id="sel-overlay"${t}>
     <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="none" stroke="#3a3a42" stroke-width="1.5" stroke-dasharray="6 4" pointer-events="none" vector-effect="non-scaling-stroke"/>
     <line x1="${cx}" y1="${b.y}" x2="${cx}" y2="${b.y-26}" stroke="#3a3a42" stroke-width="1.5" pointer-events="none"/>
     <circle data-h="rot" cx="${cx}" cy="${b.y-26}" r="8" fill="#ffffff" stroke="#3a3a42" stroke-width="2" style="cursor:grab"/>
@@ -1723,6 +1796,20 @@ function onDragMove(e){
       scene.elements.forEach(m => {
         if (m.gid === el.gid && m.id !== el.id) { m.x = n(drag.mx0[m.id] + dx); m.y = n(drag.my0[m.id] + dy); }
       });
+    }
+    /* 对齐吸附：靠近画布水平中轴 → 中对齐；靠近左边距 → 左对齐（辅助线显示在 overlay） */
+    drag.snapX = null;
+    const SNAP = 8, LEFT_X = 24;
+    const members = el.gid ? scene.elements.filter(m => m.gid === el.gid) : [el];
+    const bx = Math.min(...members.map(m => bboxOf(m).x));
+    const bw = Math.max(...members.map(m => { const b = bboxOf(m); return b.x + b.w; })) - bx;
+    const cx = bx + bw / 2;
+    let shift = null;
+    if (Math.abs(cx - scene.w / 2) <= SNAP) { shift = scene.w / 2 - cx; drag.snapX = n(scene.w / 2); }
+    else if (Math.abs(bx - LEFT_X) <= SNAP) { shift = LEFT_X - bx; drag.snapX = LEFT_X; }
+    if (shift) {
+      el.x = n(el.x + shift);
+      members.forEach(m => { if (m.id !== el.id) m.x = n(m.x + shift); });
     }
   } else if (drag.mode === 'scale') {
     const rad = -drag.rot0 * Math.PI / 180;
