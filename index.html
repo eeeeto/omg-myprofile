@@ -1623,11 +1623,11 @@ function litBuildSection(type, y, opts){
   } else if (type === 'text') {
     const align = (opts && opts.align) || 'left';
     h = 58;
-    els.push(T('shape', { shape:'roundrect', x:LIT_X, y, w:LIT_W, h, rx:29, fill:'#ffffff', fillOpacity:1, stroke:'#ffffff', strokeWidth:0, gid:g, groupKind:'litsec', secType:'text', container:true }));
+    els.push(T('shape', { shape:'roundrect', x:LIT_X, y, w:LIT_W, h, rx:14, fill:'#ffffff', fillOpacity:1, stroke:'#ffffff', strokeWidth:0, gid:g, groupKind:'litsec', secType:'text', container:true }));
     els.push(T('text', { content:'输入文字', x: align === 'center' ? 300 : LIT_X + 26, y: y + 18, size:17, font:'hei', color:'#2b2140', align, gid:g, groupKind:'litsec', secType:'text' }));
   } else if (type === 'button') {
     h = 58;
-    els.push(T('shape', { shape:'roundrect', x:LIT_X, y, w:LIT_W, h, rx:29, fill:'#ffffff', fillOpacity:1, stroke:'#171717', strokeWidth:2, themeKey:'accent', themeApply:'stroke', gid:g, groupKind:'litsec', secType:'button', container:true }));
+    els.push(T('shape', { shape:'roundrect', x:LIT_X, y, w:LIT_W, h, rx:14, fill:'#ffffff', fillOpacity:1, stroke:'#ffffff', strokeWidth:0, gid:g, groupKind:'litsec', secType:'button', container:true }));
     els.push(T('shape', { shape:'path', x:LIT_X+26, y:y+17, w:24, h:24, d:HEART_D, vb:100, fill:'#7a5cff', fillOpacity:1, stroke:'#7a5cff', strokeWidth:0, themeKey:'accent', themeApply:'fill', gid:g, groupKind:'litsec', secType:'button', secRole:'icon' }));
     els.push(T('text', { content:(opts && opts.label) || '按钮文字', x:LIT_X+62, y:y+19, size:18, bold:true, font:'hei', color:'#171717', gid:g, groupKind:'litsec', secType:'button' }));
   }
@@ -1717,6 +1717,14 @@ function litSetIcon(gid, mode){
   selectedId = nel.id;
   renderStage(); renderRightPanel();
 }
+/* 旧草稿/模板迁移：胶囊圆角统一为 14，按钮板块去描边 */
+function litMigrate(sc){
+  (sc || scene).elements.forEach(e => {
+    if (e.groupKind !== 'litsec' || e.kind !== 'shape' || !e.container || e.shape !== 'roundrect') return;
+    if (e.secType === 'button') { e.strokeWidth = 0; e.stroke = '#ffffff'; delete e.themeKey; delete e.themeApply; }
+    if ((e.secType === 'button' || e.secType === 'text') && e.rx > 14) e.rx = 14;
+  });
+}
 /* 右侧面板：板块设置盒（透明度 / 阴影 / 底色 / 文字对齐 / 按钮图标 / 删除板块） */
 function litSecBox(el){
   if (el.groupKind !== 'litsec') return '';
@@ -1731,7 +1739,6 @@ function litSecBox(el){
   const pill = members.find(m => m.container);
   if (pill && pill.kind === 'shape') {
     html += `<div class="prop-row"><label>板块底色</label><input type="color" data-lit-fill value="${(pill.fill && pill.fill.length === 7) ? pill.fill : '#ffffff'}"></div>`;
-    if (secType === 'button') html += `<div class="prop-row"><label>描边颜色</label><input type="color" data-lit-stroke value="${(pill.stroke && pill.stroke.length === 7) ? pill.stroke : '#171717'}"></div>`;
   }
   if (secType === 'text') {
     const t = members.find(m => m.kind === 'text');
@@ -1785,11 +1792,6 @@ function litWireSec(rp, el){
   const fillInp = rp.querySelector('[data-lit-fill]');
   if (fillInp) fillInp.addEventListener('input', () => {
     members().forEach(m => { if (m.kind === 'shape' && m.container) m.fill = fillInp.value; });
-    renderStage();
-  });
-  const strokeInp = rp.querySelector('[data-lit-stroke]');
-  if (strokeInp) strokeInp.addEventListener('input', () => {
-    members().forEach(m => { if (m.kind === 'shape' && m.container) { m.stroke = strokeInp.value; m.strokeWidth = 2; } });
     renderStage();
   });
   const colorInp = rp.querySelector('[data-lit-color]');
@@ -1909,6 +1911,7 @@ function buildTemplateScene(t){
     /* LitLink 板块需可拖动/删除，其余模板元素保持锁定 */
     e.locked = !(s.litMode && e.groupKind === 'litsec');
   });
+  if (s.litMode) litMigrate(s);
   return s;
 }
 /* 流式排版：文字增行/变大后，下方组件自动下移、跨越文字的容器形状自动拉伸；
@@ -3071,6 +3074,7 @@ function openDraftModal(){
       card.querySelector('[data-load]').addEventListener('click', () => {
         scene = clone(d.scene);
         scene.elements.forEach(normalizeEl);
+        litMigrate(scene);
         selectedId = null;
         document.getElementById('modal-mask').classList.add('hidden');
         if (document.getElementById('editor-page').classList.contains('hidden')) {
