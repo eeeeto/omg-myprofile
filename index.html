@@ -173,6 +173,17 @@
   }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* ---------- 确认弹窗 ---------- */
+  #confirm-mask {
+    position: fixed; inset: 0; background: rgba(30, 30, 36, .45); z-index: 70;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #confirm-modal {
+    background: #fff; border-radius: 18px; width: min(360px, 88vw); padding: 22px 22px 18px;
+  }
+  #confirm-text { font-size: 14.5px; color: #3a3a42; line-height: 1.55; }
+  #confirm-modal .cfoot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+
   /* ---------- 裁剪弹窗 ---------- */
   #crop-mask {
     position: fixed; inset: 0; background: rgba(30, 30, 36, .55); z-index: 60;
@@ -301,6 +312,16 @@
   <div id="draft-modal">
     <div class="mhead"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>草稿箱</span><button class="btn small" id="btn-modal-close">关闭</button></div>
     <div id="draft-list"></div>
+  </div>
+</div>
+
+<div id="confirm-mask" class="hidden">
+  <div id="confirm-modal">
+    <div id="confirm-text">确定要重置为默认模板吗？当前未保存的修改将丢失。</div>
+    <div class="cfoot">
+      <button class="btn" id="confirm-cancel">取消</button>
+      <button class="btn danger" id="confirm-ok">确认重置</button>
+    </div>
   </div>
 </div>
 
@@ -1869,6 +1890,26 @@ function onDragMove(e){
   }
   renderStage();
 }
+/* 拖动独立图片松手时，若压在带占位图的框上 → 自动放入框内 */
+function tryDropIntoFrame(el){
+  if (el.kind !== 'image' || el.gid || el.groupKind) return false;
+  const b = bboxOf(el);
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+  const targets = scene.elements.filter(t =>
+    t.kind === 'image' && t.srcKind && t.id !== el.id && !t.hidden && t.gid);
+  for (const t of targets) {
+    const tb = bboxOf(t);
+    if (cx < tb.x || cx > tb.x + tb.w || cy < tb.y || cy > tb.y + tb.h) continue;
+    t.src = el.src;
+    if (t.groupKind === 'frame') fitFrameToImage(t, b.w, b.h);
+    scene.elements = scene.elements.filter(x => x.id !== el.id);
+    if (selectedId === el.id) selectedId = t.id;
+    renderStage(); renderRightPanel();
+    toast('图片已放入框内');
+    return true;
+  }
+  return false;
+}
 function onDragEnd(){
   // 判定是否为「点击」（几乎未移动）→ 触发文字聚焦 / 图片导入
   if (drag) {
@@ -1880,6 +1921,7 @@ function onDragEnd(){
     window.removeEventListener('pointermove', onDragMove);
     window.removeEventListener('pointerup', onDragEnd);
     if (el.kind === 'text' && wasScale) { flowAdjust(el); presetFlow(el); } // 缩放改字号后同样让位
+    if (moved >= 6 && tryDropIntoFrame(el)) return; // 拖到图片框上 → 自动放入
     renderStage(); renderRightPanel();
     if (moved < 6) doClickAction(el);
     return;
@@ -2025,8 +2067,8 @@ function pickImage(mode){
     readImageFile(f, isPng ? 900 : 1400, dataURL => {
       const img = new Image();
       img.onload = () => {
-        const maxW = scene.w * (mode === 'sticker' ? 0.42 : 0.62);
-        const scale = Math.min(maxW / img.width, (scene.h * 0.7) / img.height, 1.2);
+        const maxW = scene.w * (mode === 'sticker' ? 0.42 : 0.8);
+        const scale = Math.min(maxW / img.width, (scene.h * 0.85) / img.height, 1.2);
         const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
         const p = centerPos(w, h);
         const el = makeImage({ src: dataURL, x: p.x, y: p.y, w, h,
@@ -2053,6 +2095,9 @@ function openCropper(srcURL, cb, opts){
       b.classList.toggle('on', b.dataset.cr === String(opts.ratio || 'free'));
     });
     CROP.ratio = opts.ratio ? String(opts.ratio) : 'free';
+    /* 先显示弹窗再取 img.width：弹窗隐藏时 img.width 等于原始像素，
+       显示后才是 CSS 约束后的显示尺寸，否则裁剪框单位错乱导致输出图错位缩小 */
+    document.getElementById('crop-mask').classList.remove('hidden');
     if (CROP.lock && opts.ratio) {
       // 固定比例：裁剪框铺满并适配该比例
       const r = opts.ratio, iw = img.width, ih = img.height;
@@ -2063,7 +2108,6 @@ function openCropper(srcURL, cb, opts){
       CROP.box = { x: 0, y: 0, w: img.width, h: img.height };
     }
     layoutCropBox();
-    document.getElementById('crop-mask').classList.remove('hidden');
   };
   img.src = srcURL;
 }
@@ -2721,6 +2765,12 @@ document.getElementById('btn-modal-close').addEventListener('click', () => docum
 document.getElementById('modal-mask').addEventListener('click', e => { if (e.target.id === 'modal-mask') e.target.classList.add('hidden'); });
 document.getElementById('btn-reset').addEventListener('click', () => {
   if (baseTemplateId === '_draft') { toast('草稿模式没有默认模板，可从模板库重新进入'); return; }
+  document.getElementById('confirm-mask').classList.remove('hidden'); // 先弹窗确认
+});
+document.getElementById('confirm-cancel').addEventListener('click', () => document.getElementById('confirm-mask').classList.add('hidden'));
+document.getElementById('confirm-mask').addEventListener('click', e => { if (e.target.id === 'confirm-mask') e.target.classList.add('hidden'); });
+document.getElementById('confirm-ok').addEventListener('click', () => {
+  document.getElementById('confirm-mask').classList.add('hidden');
   resetToDefault();
 });
 document.getElementById('btn-save-img').addEventListener('click', saveImage);
