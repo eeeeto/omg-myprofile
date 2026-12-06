@@ -1074,8 +1074,8 @@ const TEMPLATES = [
         { accent:'#6b7fa3', accent2:'#2c2c2e', text:'#26262a', sub:'#5b5b60', dark:'#0a0a0b', bg:'#eef0f3' },
         { accent:'主题色', accent2:'头像辅色', text:'正文颜色', sub:'次要文字', dark:'顶部底色', bg:'页面底色' });
       const els = [];
-      /* 顶部黑色区域 + 状态栏 + 右上图标 */
-      els.push(T('shape', { shape:'rect', x:0, y:0, w:540, h:310, fill:'#0a0a0b', fillOpacity:1, stroke:'#0a0a0b', strokeWidth:0 }));
+      /* 顶部黑色区域（上传主页背景图后自动隐藏，由背景图替代）+ 状态栏 + 右上图标 */
+      els.push(T('shape', { shape:'rect', x:0, y:0, w:540, h:310, fill:'#0a0a0b', fillOpacity:1, stroke:'#0a0a0b', strokeWidth:0, themeKey:'dark', themeApply:'fill', _icityTop:true }));
       statusBarPush(els, { w: 540, y: 28, color: '#ffffff', time: '18:44' });
       els.push(pathIcon(24, 64, 24, 24, GEAR_D, '#ffffff', { stroke: true, sw: 1.8 }));
       els.push(T('shape', { shape:'path', x:414, y:64, w:30, h:26, fill:'#f5b52e', fillOpacity:1, stroke:'#f5b52e', strokeWidth:0, d:CROWN_D, vb:24 }));
@@ -1548,6 +1548,11 @@ function phNmPic(){
 function syncNmCardBg(){
   const src = (scene.bgImage && scene.bgImage.src) || '';
   scene.elements.forEach(el => { if (el.srcKind === 'nmCardBg') el.src = src || phNmCardBg(); });
+}
+/* icity：主页背景上传图片后隐藏顶部色块，清除后恢复 */
+function syncIcityTop(){
+  const has = !!(scene.bgImage && scene.bgImage.src);
+  scene.elements.forEach(el => { if (el._icityTop) el.hidden = has; });
 }
 function makeNmCard(){
   const W = 500, H = 168;
@@ -2762,6 +2767,7 @@ function wireNoSel(rp){
         scene.bgImage = scene.bgImage || { src: '' };
         scene.bgImage.src = d;
         syncNmCardBg(); // 网易云四图卡片与背景图始终共用
+        syncIcityTop(); // icity 主页背景换图后隐藏顶部色块
         renderStage();
         toast('背景图已设置');
       }, { lock: true, ratio: scene.w / scene.h });
@@ -2772,6 +2778,7 @@ function wireNoSel(rp){
   if (bgClear) bgClear.addEventListener('click', () => {
     scene.bgImage = { src: '' };
     syncNmCardBg(); // 清除后卡片恢复占位底图
+    syncIcityTop(); // icity 恢复顶部色块
     renderStage();
     toast('背景图已清除');
   });
