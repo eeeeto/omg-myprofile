@@ -947,7 +947,13 @@ function renderStage(){
 function fitStage(){
   const wrap = document.getElementById('canvas-wrap');
   const pad = 36;
-  const aw = wrap.clientWidth - pad, ah = wrap.clientHeight - pad;
+  const aw = wrap.clientWidth - pad;
+  let ah = wrap.clientHeight - pad;
+  if (window.matchMedia('(max-width:820px)').matches && fitBase.h > 0) {
+    // 手机：以基准视口高度（顶栏54+底栏52）兜底，避免键盘弹出期间重算导致永久缩小
+    ah = Math.max(ah, fitBase.h - 54 - 52 - pad);
+  }
+  fitBase.w = window.innerWidth; fitBase.h = Math.max(fitBase.h, window.innerHeight);
   const scale = Math.min(aw / scene.w, ah / scene.h, 1.4);
   stage.style.width = Math.round(scene.w * scale) + 'px';
   stage.style.height = Math.round(scene.h * scale) + 'px';
@@ -1762,7 +1768,16 @@ document.getElementById('btn-reset').addEventListener('click', () => {
 });
 document.getElementById('btn-save-img').addEventListener('click', saveImage);
 document.getElementById('btn-draft-save').addEventListener('click', saveDraft);
-window.addEventListener('resize', () => { if (scene && !document.getElementById('editor-page').classList.contains('hidden')) fitStage(); });
+/* 画布缩放基准：键盘弹出只改变视口高度，保持基准高度不重算，画布不缩小 */
+let fitBase = { w: 0, h: 0 };
+window.addEventListener('resize', () => {
+  if (!scene || document.getElementById('editor-page').classList.contains('hidden')) return;
+  const w = window.innerWidth, h = window.innerHeight;
+  if (w !== fitBase.w) { fitStage(); return; } // 宽度变化（转屏/换窗口）→ 正常重算
+  if (h > fitBase.h) fitBase.h = h;            // 视口变高（地址栏收起）→ 更新基准
+  if (h >= fitBase.h * 0.85) fitStage();       // 高度接近基准（键盘已收起）→ 重算
+  // 键盘弹出（高度骤降但宽度不变）→ 不重算，画布保持大小
+});
 
 /* ---------- 启动 ---------- */
 buildHome();
