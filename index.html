@@ -1781,6 +1781,13 @@ function startDrag(mode, e, el){
     drag.gax = Math.min(...members.map(m => m.x));
     drag.gay = Math.min(...members.map(m => m.y));
   }
+  { // 记录初始包围盒中心/左缘，供吸附「跨轴检测」使用
+    const ms = el.gid ? scene.elements.filter(m => m.gid === el.gid) : [el];
+    const bx0 = Math.min(...ms.map(m => bboxOf(m).x));
+    const bw0 = Math.max(...ms.map(m => { const b = bboxOf(m); return b.x + b.w; })) - bx0;
+    drag._pbx = bx0;
+    drag._pcx = bx0 + bw0 / 2;
+  }
   window.addEventListener('pointermove', onDragMove);
   window.addEventListener('pointerup', onDragEnd);
 }
@@ -1797,20 +1804,27 @@ function onDragMove(e){
         if (m.gid === el.gid && m.id !== el.id) { m.x = n(drag.mx0[m.id] + dx); m.y = n(drag.my0[m.id] + dy); }
       });
     }
-    /* 对齐吸附：靠近画布水平中轴 → 中对齐；靠近左边距 → 左对齐（辅助线显示在 overlay） */
+    /* 对齐吸附：靠近画布水平中轴 → 中对齐；靠近左边距 → 左对齐（辅助线显示在 overlay）。
+       除落点接近外还检测「本次移动跨过轴线」，避免快速拖动跳过吸附窗口 */
     drag.snapX = null;
-    const SNAP = 8, LEFT_X = 24;
+    const SNAP = 10, LEFT_X = 24;
     const members = el.gid ? scene.elements.filter(m => m.gid === el.gid) : [el];
     const bx = Math.min(...members.map(m => bboxOf(m).x));
     const bw = Math.max(...members.map(m => { const b = bboxOf(m); return b.x + b.w; })) - bx;
     const cx = bx + bw / 2;
-    let shift = null;
-    if (Math.abs(cx - scene.w / 2) <= SNAP) { shift = scene.w / 2 - cx; drag.snapX = n(scene.w / 2); }
-    else if (Math.abs(bx - LEFT_X) <= SNAP) { shift = LEFT_X - bx; drag.snapX = LEFT_X; }
+    const axisC = scene.w / 2;
+    let shift = null, axisUsed = null;
+    if (Math.abs(cx - axisC) <= SNAP) { shift = axisC - cx; axisUsed = axisC; }
+    else if (Math.abs(bx - LEFT_X) <= SNAP) { shift = LEFT_X - bx; axisUsed = LEFT_X; }
+    else if (drag._pcx != null && (drag._pcx - axisC) * (cx - axisC) < 0) { shift = axisC - cx; axisUsed = axisC; }
+    else if (drag._pbx != null && (drag._pbx - LEFT_X) * (bx - LEFT_X) < 0) { shift = LEFT_X - bx; axisUsed = LEFT_X; }
     if (shift) {
       el.x = n(el.x + shift);
       members.forEach(m => { if (m.id !== el.id) m.x = n(m.x + shift); });
+      drag.snapX = n(axisUsed);
     }
+    drag._pcx = cx + (shift || 0);
+    drag._pbx = bx + (shift || 0);
   } else if (drag.mode === 'scale') {
     const rad = -drag.rot0 * Math.PI / 180;
     const dx = p.x - drag.p0.x, dy = p.y - drag.p0.y;
