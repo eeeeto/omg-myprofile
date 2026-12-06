@@ -173,6 +173,51 @@
   }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* ---------- 裁剪弹窗 ---------- */
+  #crop-mask {
+    position: fixed; inset: 0; background: rgba(30, 30, 36, .55); z-index: 60;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #crop-modal {
+    background: #fff; border-radius: 20px; width: min(560px, 94vw); max-height: 92vh;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  #crop-modal .mhead {
+    padding: 14px 20px; font-weight: 700; font-size: 16px;
+    border-bottom: 1px solid #ececee;
+  }
+  #crop-ratios { display: flex; gap: 6px; padding: 10px 16px 0; flex-wrap: wrap; }
+  #crop-ratios button {
+    padding: 6px 14px; border-radius: 16px; font-size: 12.5px; font-weight: 600;
+    background: #f1f1f3; color: #55555e; border: 1.5px solid transparent;
+  }
+  #crop-ratios button.on { background: #26262c; color: #fff; }
+  #crop-ratios button:disabled { opacity: .35; }
+  #crop-area {
+    position: relative; margin: 14px auto; flex: 1; min-height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; touch-action: none; user-select: none;
+  }
+  #crop-img { max-width: min(520px, 88vw); max-height: 46vh; display: block; pointer-events: none; }
+  #crop-box {
+    position: absolute; box-shadow: 0 0 0 9999px rgba(20, 20, 24, .45);
+    border: 1.5px solid #ffffff; cursor: move;
+  }
+  #crop-box .cbar { position: absolute; background: #ffffff; pointer-events: none; }
+  #crop-box .cbar.n { top: -1.5px; left: 0; right: 0; height: 1.5px; }
+  #crop-box .cbar.s { bottom: -1.5px; left: 0; right: 0; height: 1.5px; }
+  #crop-box .cbar.w { left: -1.5px; top: 0; bottom: 0; width: 1.5px; }
+  #crop-box .cbar.e { right: -1.5px; top: 0; bottom: 0; width: 1.5px; }
+  #crop-box .ch {
+    position: absolute; width: 22px; height: 22px; border-radius: 6px;
+    background: #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,.4);
+  }
+  #crop-box .ch[data-ch=nw] { left: -8px; top: -8px; cursor: nwse-resize; }
+  #crop-box .ch[data-ch=ne] { right: -8px; top: -8px; cursor: nesw-resize; }
+  #crop-box .ch[data-ch=sw] { left: -8px; bottom: -8px; cursor: nesw-resize; }
+  #crop-box .ch[data-ch=se] { right: -8px; bottom: -8px; cursor: nwse-resize; }
+  #crop-foot { display: flex; gap: 10px; justify-content: flex-end; padding: 12px 18px 16px; }
+
   /* ---------- 手机竖屏适配 ---------- */
   .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .fab { display: none; }
@@ -251,6 +296,32 @@
   <div id="draft-modal">
     <div class="mhead"><span>📂 草稿箱</span><button class="btn small" id="btn-modal-close">关闭</button></div>
     <div id="draft-list"></div>
+  </div>
+</div>
+
+<div id="crop-mask" class="hidden">
+  <div id="crop-modal">
+    <div class="mhead"><span>✂️ 裁剪图片</span></div>
+    <div id="crop-ratios">
+      <button data-cr="free" class="on">自由</button>
+      <button data-cr="1">1:1</button>
+      <button data-cr="0.75">3:4</button>
+      <button data-cr="1.3333">4:3</button>
+      <button data-cr="1.7778">16:9</button>
+      <button data-cr="0.8">4:5</button>
+    </div>
+    <div id="crop-area"><img id="crop-img" draggable="false">
+      <div id="crop-box">
+        <div class="cbar n"></div><div class="cbar s"></div><div class="cbar w"></div><div class="cbar e"></div>
+        <div class="ch" data-ch="nw"></div><div class="ch" data-ch="ne"></div>
+        <div class="ch" data-ch="sw"></div><div class="ch" data-ch="se"></div>
+      </div>
+    </div>
+    <div id="crop-foot">
+      <button class="btn small" id="crop-cancel">取消</button>
+      <button class="btn small" id="crop-original">使用原图</button>
+      <button class="btn primary" id="crop-ok">✂️ 应用裁剪</button>
+    </div>
   </div>
 </div>
 <div id="toast"></div>
@@ -824,29 +895,30 @@ function centerPos(w, h){
 
 const PRESETS = [
   {
-    name: '🫧 液态玻璃 UI',
+    name: '🫧 液态玻璃 UI', cat: '🧩 组件',
     apply(){
       const w = Math.round(scene.w * 0.62), h = Math.round(scene.h * 0.3);
       const p = centerPos(w, h);
+      const g = uid();
       const els = [
-        makeShape('roundrect', { x:p.x, y:p.y, w, h, rx: Math.min(w,h)*0.3, fill:'#ffffff', fillOpacity:0.42, stroke:'#ffffff', strokeWidth:2.5 }),
-        makeShape('roundrect', { x:p.x+14, y:p.y+12, w:w-28, h:h*0.42, rx:20, fill:'#ffffff', fillOpacity:0.28, stroke:'#ffffff', strokeWidth:0 }),
-        makeShape('circle', { x:p.x+w*0.66, y:p.y+h*0.55, w:w*0.3, h:h*0.36, fill:'#ffffff', fillOpacity:0.16, stroke:'#ffffff', strokeWidth:0 }),
-        makeText({ content:'Liquid Glass ✧', x:p.x + w/2, y:p.y + h*0.5, size:22, bold:true, font:'hei', color:'#ffffff', align:'center', strokeColor:'#b8a9ff', strokeWidth:0.6 }),
+        makeShape('roundrect', { x:p.x, y:p.y, w, h, rx: Math.min(w,h)*0.3, fill:'#ffffff', fillOpacity:0.42, stroke:'#ffffff', strokeWidth:2.5, gid:g, groupKind:'glass', container:true }),
+        makeShape('roundrect', { x:p.x+14, y:p.y+12, w:w-28, h:h*0.42, rx:20, fill:'#ffffff', fillOpacity:0.28, stroke:'#ffffff', strokeWidth:0, gid:g, groupKind:'glass' }),
+        makeShape('circle', { x:p.x+w*0.66, y:p.y+h*0.55, w:w*0.3, h:h*0.36, fill:'#ffffff', fillOpacity:0.16, stroke:'#ffffff', strokeWidth:0, gid:g, groupKind:'glass' }),
+        makeText({ content:'Liquid Glass ✧', x:p.x + w/2, y:p.y + h*0.5, size:22, bold:true, font:'hei', color:'#ffffff', align:'center', strokeColor:'#b8a9ff', strokeWidth:0.6, gid:g, groupKind:'glass', flowGroup:g }),
       ];
       addElements(els);
     },
   },
   {
-    name: '🖼 图片框 · 白天',
+    name: '🖼 图片框 · 白天', cat: '🖼 图片框',
     apply(){ applyImageFrame(false); },
   },
   {
-    name: '🌙 图片框 · 黑夜',
+    name: '🌙 图片框 · 黑夜', cat: '🖼 图片框',
     apply(){ applyImageFrame(true); },
   },
   {
-    name: '💗 头像框 · 甜心粉',
+    name: '💗 头像框 · 甜心粉', cat: '👤 头像框',
     apply(){
       const d = Math.round(Math.min(scene.w, scene.h) * 0.5);
       const p = centerPos(d, d);
@@ -860,7 +932,7 @@ const PRESETS = [
     },
   },
   {
-    name: '💜 头像框 · 梦幻紫',
+    name: '💜 头像框 · 梦幻紫', cat: '👤 头像框',
     apply(){
       const d = Math.round(Math.min(scene.w, scene.h) * 0.5);
       const p = centerPos(d, d);
@@ -873,6 +945,9 @@ const PRESETS = [
       ]);
     },
   },
+  { name: '🎵 播放器 · 圆盘', cat: '🎵 音乐播放器', apply(){ makePlayerPreset('disc'); } },
+  { name: '🎵 播放器 · 手机', cat: '🎵 音乐播放器', apply(){ makePlayerPreset('phone'); } },
+  { name: '🎵 播放器 · 横版', cat: '🎵 音乐播放器', apply(){ makePlayerPreset('wide'); } },
 ];
 function applyImageFrame(night){
   const w = Math.round(scene.w * 0.72);
@@ -880,14 +955,147 @@ function applyImageFrame(night){
   const p = centerPos(w, h);
   const g = uid();
   const els = [
-    makeShape('roundrect', { x:p.x, y:p.y, w, h, rx:24, gid:g,
+    makeShape('roundrect', { x:p.x, y:p.y, w, h, rx:24, gid:g, groupKind:'frame',
       fill: night ? '#1c1c1e' : '#ffffff', fillOpacity: night ? 0.95 : 1,
       stroke: night ? '#48484a' : '#d1d5db', strokeWidth:2 }),
     makeImage({ src: phFramePlaceholder(night, w-28, h-28), x:p.x+14, y:p.y+14, w:w-28, h:h-28,
-      mask:'roundrect', rx:16, srcKind:'frame', gid:g }),
+      mask:'roundrect', rx:16, srcKind:'frame', gid:g, groupKind:'frame', _inset:14 }),
   ];
   addElements(els);
 }
+/* ---------- 音乐播放器 UI 预设 ---------- */
+const ICON_REW = 'M50 6 L50 94 L10 50 Z M94 6 L94 94 L54 50 Z';
+const ICON_FWD = 'M50 6 L50 94 L90 50 Z M6 6 L6 94 L46 50 Z';
+const ICON_PLAY = 'M14 8 L14 92 L86 50 Z';
+const ICON_SPK = 'M4 36 h22 l24 -22 v72 l-24 -22 h-22 Z';
+const ICON_CAST = 'M14 62 A36 36 0 0 1 82 34';
+function playerIcon(d, x, y, w, h, color, g){
+  return makeShape('path', { x, y, w, h, fill: color, fillOpacity: 1, stroke: color, strokeWidth: 0, d, vb: 100,
+    gid: g, groupKind: 'player' });
+}
+function phAlbum(){
+  return phSVG(300, 300, `<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f0eeeb"/></linearGradient></defs>
+    <rect width="300" height="300" fill="url(#pg)"/>
+    <circle cx="150" cy="150" r="70" fill="none" stroke="#c8c6c2" stroke-width="4"/>
+    <circle cx="150" cy="150" r="8" fill="#c8c6c2"/>
+    <text x="150" y="245" font-size="20" text-anchor="middle" fill="#a8a6a2" font-family="sans-serif">点击放入专辑图</text>`);
+}
+function makePlayerPreset(kind){
+  const g = uid();
+  const cx = Math.round(scene.w / 2);
+  const els = [];
+  const add = e => els.push(e);
+  if (kind === 'disc') {
+    /* 圆盘风格：大圆环专辑位 + 浅灰卡片 + 歌名/进度/控制键 + 波形胶囊 */
+    const W = Math.round(scene.w * 0.68);
+    const d = Math.round(W * 0.54);
+    const ay = Math.round(scene.h * 0.10);
+    const cardH = Math.round(W * 0.78);
+    const cy = ay + d - 30;
+    const cardY = cy + 18;
+    const cardX = cx - W / 2;
+    add(makeShape('circle', { x: cx - d/2, y: ay, w: d, h: d, fill: 'none', fillOpacity: 1, stroke: '#e8e6e3', strokeWidth: 16, gid: g, groupKind: 'player' }));
+    add(makeImage({ src: phAlbum(), x: cx - (d-24)/2, y: ay + 12, w: d-24, h: d-24, mask: 'circle', filter: 'none', stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'player', srcKind: 'player' }));
+    // 装饰泡泡：右上爱心 / 左侧声纹 / 底部小爱心
+    const b1 = Math.round(d * 0.22);
+    add(makeShape('circle', { x: cx + d*0.36 - b1/2, y: ay - 4, w: b1, h: b1, fill: '#f0eeeb', fillOpacity: 1, stroke: '#e2e0dd', strokeWidth: 1.5, gid: g, groupKind: 'player' }));
+    add(playerIcon(HEART_D, cx + d*0.36 - b1*0.14, ay - 4 + b1*0.22, b1*0.3, b1*0.27, '#4a4a4e', g));
+    const b2 = Math.round(d * 0.24);
+    add(makeShape('circle', { x: cx - d*0.55, y: ay + d*0.18, w: b2, h: b2, fill: '#f0eeeb', fillOpacity: 1, stroke: '#e2e0dd', strokeWidth: 1.5, gid: g, groupKind: 'player' }));
+    for (let i = 0; i < 5; i++) {
+      const bh = b2 * (0.2 + 0.55 * Math.abs(Math.sin(i * 1.9 + 1)));
+      add(makeShape('roundrect', { x: cx - d*0.55 + b2*0.28 + i * b2*0.12, y: ay + d*0.18 + b2/2 - bh/2, w: b2*0.05, h: bh, rx: b2*0.025, fill: '#4a4a4e', fillOpacity: 1, stroke: '#4a4a4e', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    }
+    const b3 = Math.round(d * 0.18);
+    add(makeShape('circle', { x: cx - d*0.3, y: ay + d - 8, w: b3, h: b3, fill: '#f0eeeb', fillOpacity: 1, stroke: '#e2e0dd', strokeWidth: 1.5, gid: g, groupKind: 'player' }));
+    add(playerIcon(HEART_D, cx - d*0.3 + b3*0.22, ay + d - 8 + b3*0.24, b3*0.28, b3*0.25, '#4a4a4e', g));
+    // 卡片
+    add(makeShape('roundrect', { x: cardX, y: cardY, w: W, h: cardH, rx: 30, fill: '#f1efec', fillOpacity: 1, stroke: '#e2e0dd', strokeWidth: 1, gid: g, groupKind: 'player', container: true }));
+    add(makeText({ content: '歌名', x: cx, y: cardY + cardH * 0.13, size: Math.round(W*0.075), bold: true, font: 'hei', color: '#1c1c1e', align: 'center', gid: g, groupKind: 'player', flowGroup: g }));
+    // 进度条 + 时间
+    const pw = Math.round(W * 0.72), px = cx - pw / 2, py = cardY + cardH * 0.40;
+    add(makeShape('roundrect', { x: px, y: py, w: pw, h: 4, rx: 2, fill: '#3a3a3c', fillOpacity: 1, stroke: '#3a3a3c', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(makeShape('circle', { x: px + pw*0.38 - 8, y: py - 6, w: 16, h: 16, fill: '#1c1c1e', fillOpacity: 1, stroke: '#1c1c1e', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(makeText({ content: '1:15', x: px, y: py + 16, size: Math.round(W*0.045), font: 'hei', color: '#8a8a8e', gid: g, groupKind: 'player' }));
+    add(makeText({ content: '-2:38', x: px + pw, y: py + 16, size: Math.round(W*0.045), font: 'hei', color: '#8a8a8e', align: 'right', gid: g, groupKind: 'player' }));
+    // 控制键
+    const iy = cardY + cardH * 0.55, ih = Math.round(W * 0.10);
+    add(playerIcon(ICON_REW, cx - W*0.28, iy, ih * 1.3, ih, '#1c1c1e', g));
+    const pw2 = Math.round(W * 0.045);
+    add(makeShape('roundrect', { x: cx - pw2 - 3, y: iy, w: pw2, h: ih, rx: pw2/2, fill: '#1c1c1e', fillOpacity: 1, stroke: '#1c1c1e', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(makeShape('roundrect', { x: cx + 3, y: iy, w: pw2, h: ih, rx: pw2/2, fill: '#1c1c1e', fillOpacity: 1, stroke: '#1c1c1e', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(playerIcon(ICON_FWD, cx + W*0.28 - ih*1.3, iy, ih * 1.3, ih, '#1c1c1e', g));
+    // 波形胶囊
+    const pillW = Math.round(W * 0.62), pillH = Math.round(W * 0.16);
+    const pillX = cx - pillW / 2, pillY = cardY + cardH * 0.76;
+    add(makeShape('roundrect', { x: pillX, y: pillY, w: pillW, h: pillH, rx: pillH/2, fill: '#e2e0dd', fillOpacity: 1, stroke: '#e2e0dd', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(playerIcon(ICON_PLAY, pillX + pillH*0.26, pillY + pillH*0.3, pillH*0.4, pillH*0.4, '#ffffff', g));
+    const bw = Math.round(pillH * 0.07), gap = Math.round(bw * 0.9);
+    for (let i = 0; i < 20; i++) {
+      const bh = pillH * (0.22 + 0.6 * Math.abs(Math.sin(i * 1.35 + 0.4)));
+      add(makeShape('roundrect', { x: pillX + pillH*0.75 + i * (bw + gap), y: pillY + pillH/2 - bh/2, w: bw, h: bh, rx: bw/2, fill: '#ffffff', fillOpacity: 1, stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    }
+  } else if (kind === 'phone') {
+    /* 手机风格：深色机身 + 白色图区 + 进度/控制/音量 */
+    const W = Math.round(scene.w * 0.52);
+    const H = Math.round(W * 1.85);
+    const bx = cx - W / 2, by = Math.round((scene.h - H) / 2);
+    const pad = Math.round(W * 0.085);
+    add(makeShape('roundrect', { x: bx, y: by, w: W, h: H, rx: 44, fill: '#3f3f42', fillOpacity: 0.96, stroke: '#55555a', strokeWidth: 2, gid: g, groupKind: 'player' }));
+    const imgH = Math.round(W * 1.02);
+    add(makeImage({ src: phFramePlaceholder(false, W - pad*2, imgH), x: bx + pad, y: by + pad, w: W - pad*2, h: imgH,
+      mask: 'roundrect', rx: 26, filter: 'none', stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'player', srcKind: 'player' }));
+    add(makeText({ content: 'iPhone', x: bx + pad, y: by + pad + imgH + W*0.07, size: Math.round(W*0.075), font: 'hei', color: '#9a9aa2', gid: g, groupKind: 'player' }));
+    add(playerIcon(ICON_CAST, bx + W - pad - W*0.11, by + pad + imgH + W*0.05, W*0.11, W*0.09, '#c7c7cb', g));
+    const py = by + pad + imgH + W * 0.24, pw = W - pad*2;
+    add(makeShape('roundrect', { x: bx + pad, y: py, w: pw, h: 3.5, rx: 1.75, fill: '#d1d1d5', fillOpacity: 1, stroke: '#d1d1d5', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(makeShape('circle', { x: bx + pad + pw*0.32 - 7, y: py - 5.5, w: 14, h: 14, fill: '#ffffff', fillOpacity: 1, stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(makeText({ content: '1:27', x: bx + pad, y: py + 14, size: Math.round(W*0.065), font: 'hei', color: '#c7c7cb', gid: g, groupKind: 'player' }));
+    add(makeText({ content: '-3:22', x: bx + pad + pw, y: py + 14, size: Math.round(W*0.065), font: 'hei', color: '#c7c7cb', align: 'right', gid: g, groupKind: 'player' }));
+    const iy = py + W * 0.20, ih = Math.round(W * 0.095);
+    add(playerIcon(ICON_REW, bx + pad + W*0.08, iy, ih*1.3, ih, '#f2f2f5', g));
+    const pw2 = Math.round(W * 0.042);
+    add(makeShape('roundrect', { x: cx - pw2 - 3, y: iy, w: pw2, h: ih, rx: pw2/2, fill: '#f2f2f5', fillOpacity: 1, stroke: '#f2f2f5', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(makeShape('roundrect', { x: cx + 3, y: iy, w: pw2, h: ih, rx: pw2/2, fill: '#f2f2f5', fillOpacity: 1, stroke: '#f2f2f5', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(playerIcon(ICON_FWD, bx + W - pad - W*0.08 - ih*1.3, iy, ih*1.3, ih, '#f2f2f5', g));
+    // 音量条
+    const vy = iy + W * 0.22, vw = pw * 0.74;
+    add(playerIcon(ICON_SPK, bx + pad, vy - W*0.035, W*0.10, W*0.075, '#f2f2f5', g));
+    add(makeShape('roundrect', { x: bx + pad + W*0.14, y: vy, w: vw, h: 3.5, rx: 1.75, fill: '#e5e5ea', fillOpacity: 1, stroke: '#e5e5ea', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(makeShape('circle', { x: bx + pad + W*0.14 + vw*0.68 - 9, y: vy - 7, w: 18, h: 18, fill: '#ffffff', fillOpacity: 1, stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(playerIcon(ICON_SPK, bx + W - pad - W*0.11, vy - W*0.035, W*0.10, W*0.075, '#f2f2f5', g));
+  } else {
+    /* 横版风格：灰色机身 + 左侧方形图区 + 右侧控制 */
+    const W = Math.round(scene.w * 0.8), H = Math.round(W * 0.5);
+    const bx = cx - W / 2, by = Math.round((scene.h - H) / 2);
+    const pad = Math.round(W * 0.055);
+    add(makeShape('roundrect', { x: bx, y: by, w: W, h: H, rx: 40, fill: '#8e8e93', fillOpacity: 0.97, stroke: '#a8a8ad', strokeWidth: 2, gid: g, groupKind: 'player' }));
+    const sq = Math.round(H - pad * 2);
+    add(makeImage({ src: phFramePlaceholder(false, sq, sq), x: bx + pad, y: by + pad, w: sq, h: sq,
+      mask: 'roundrect', rx: 20, filter: 'none', stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'player', srcKind: 'player' }));
+    const rx0 = bx + pad + sq + pad * 1.2, rw = W - sq - pad * 3.2;
+    add(playerIcon(ICON_CAST, rx0 + rw - W*0.06, by + pad*0.6, W*0.06, W*0.05, '#e5e5ea', g));
+    const py = by + H * 0.34;
+    add(makeShape('roundrect', { x: rx0, y: py, w: rw, h: 3.5, rx: 1.75, fill: '#e5e5ea', fillOpacity: 1, stroke: '#e5e5ea', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(makeShape('circle', { x: rx0 + rw*0.45 - 6, y: py - 4.5, w: 12, h: 12, fill: '#ffffff', fillOpacity: 1, stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(makeText({ content: '1:03', x: rx0, y: py + 12, size: Math.round(W*0.028), font: 'hei', color: '#e5e5ea', gid: g, groupKind: 'player' }));
+    add(makeText({ content: '5:00', x: rx0 + rw, y: py + 12, size: Math.round(W*0.028), font: 'hei', color: '#e5e5ea', align: 'right', gid: g, groupKind: 'player' }));
+    const ih = Math.round(W * 0.05), iy = by + H * 0.52;
+    const ccx = rx0 + rw / 2;
+    add(playerIcon(ICON_REW, ccx - ih*1.7, iy, ih*1.3, ih, '#ffffff', g));
+    const pw2 = Math.round(ih * 0.38);
+    add(makeShape('roundrect', { x: ccx - pw2 - 2, y: iy, w: pw2, h: ih, rx: pw2/2, fill: '#ffffff', fillOpacity: 1, stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(makeShape('roundrect', { x: ccx + 2, y: iy, w: pw2, h: ih, rx: pw2/2, fill: '#ffffff', fillOpacity: 1, stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(playerIcon(ICON_FWD, ccx + ih*0.4, iy, ih*1.3, ih, '#ffffff', g));
+    const vy = by + H * 0.70, vw = rw * 0.66;
+    add(makeShape('roundrect', { x: rx0, y: vy, w: vw, h: 3.5, rx: 1.75, fill: '#e5e5ea', fillOpacity: 1, stroke: '#e5e5ea', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(makeShape('circle', { x: rx0 + vw*0.6 - 7, y: vy - 5, w: 14, h: 14, fill: '#ffffff', fillOpacity: 1, stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'player' }));
+    add(makeShape('roundrect', { x: cx - W*0.09, y: by + H - pad*0.7, w: W*0.18, h: 4, rx: 2, fill: '#e5e5ea', fillOpacity: 1, stroke: '#e5e5ea', strokeWidth: 0, gid: g, groupKind: 'player' }));
+  }
+  addElements(els);
+}
+
 const LOGOS = [
   { name:'爱心', d: HEART_D, vb: 100, h: 90, fill:'#ff5c8a' },
   { name:'星星', d: STAR_D,  vb: 100, h: 100, fill:'#ffc93c' },
@@ -910,12 +1118,15 @@ function currentTemplate(){ return TEMPLATES.find(t => t.id === baseTemplateId) 
 function normalizeEl(el){
   if (el.homeY == null) el.homeY = el.y;
   if (el.kind !== 'text' && el.homeH == null) el.homeH = el.h;
+  // 旧草稿的图片框升级：补 groupKind/_inset，使其支持框随图片比例自适应
+  if (el.kind === 'image' && el.srcKind === 'frame' && el.gid && el.groupKind == null) {
+    el.groupKind = 'frame'; el._inset = 14;
+  }
   const def = el.kind === 'text'
     ? { content:'', font:'hei', size:24, bold:false, italic:false, underline:false,
         color:'#2b2b33', strokeColor:'#ffffff', strokeWidth:0, align:'left' }
     : el.kind === 'image'
-    ? { mask:'none', filter:'none', stroke:'#ffffff', strokeWidth:0, rx:null, srcKind:null }
-    : { fill:'#55555e', fillOpacity:1, stroke:'#55555e', strokeWidth:0, rx:null, dash:null,
+    ? { mask:'none', filter:'none', stroke:'#ffffff', strokeWidth:0, rx:null, srcKind:null }    : { fill:'#55555e', fillOpacity:1, stroke:'#55555e', strokeWidth:0, rx:null, dash:null,
         grad:{ c1:'#ff9a9e', c2:'#a18cd1', angle:0 }, d:null };
   for (const k in def) if (el[k] === undefined) el[k] = JSON.parse(JSON.stringify(def[k]));
   return el;
@@ -964,6 +1175,26 @@ function flowAdjust(el){
     }
   });
 }
+/* 预设组件流式：文字换行/改字号时，组内「容器」卡片变长、下方成员下移（自定义画布） */
+function presetFlow(el){
+  if (!el.flowGroup || scene.flow) return;
+  const h = textMetrics(el).h;
+  const prev = el._presetH == null ? h : el._presetH;
+  el._presetH = h;
+  const delta = Math.round((h - prev) * 10) / 10;
+  if (!delta) return;
+  const oldBottom = el.y + (h - delta);
+  scene.elements.filter(m => m.gid === el.flowGroup).forEach(m => {
+    if (m.id === el.id) return;
+    if (m.container) { m.h = delta > 0 ? n(m.h + delta) : Math.max(n(m.h + delta), m.homeH || 16); return; }
+    const mb = bboxOf(m);
+    if (mb.y >= oldBottom - 0.5) {
+      m.y = delta > 0 ? n(m.y + delta)
+        : n(Math.max(m.y + delta, m.homeY != null ? m.homeY : m.y + delta));
+    }
+  });
+}
+
 function getSel(){ return scene.elements.find(e => e.id === selectedId) || null; }
 
 function setRatio(id){
@@ -1022,6 +1253,7 @@ function addElements(els){
   els.forEach(e => {
     if (e.homeY == null) e.homeY = e.y;
     if (e.kind === 'text' && e._flowH == null) e._flowH = textMetrics(e).h;
+    if (e.kind === 'text' && e.flowGroup && e._presetH == null) e._presetH = textMetrics(e).h;
     if (e.kind !== 'text' && e.homeH == null) e.homeH = e.h;
   });
   scene.elements.push(...els);
@@ -1173,7 +1405,7 @@ function onDragEnd(){
     lastPt = null;
     window.removeEventListener('pointermove', onDragMove);
     window.removeEventListener('pointerup', onDragEnd);
-    if (el.kind === 'text' && wasScale) flowAdjust(el); // 缩放改字号后同样让位下方组件
+    if (el.kind === 'text' && wasScale) { flowAdjust(el); presetFlow(el); } // 缩放改字号后同样让位
     renderStage(); renderRightPanel();
     if (moved < 6) doClickAction(el);
     return;
@@ -1233,9 +1465,13 @@ function buildLeftPanel(){
   for (const t of TEXT_PRESETS) html += `<button class="chip" data-chip>${esc(t)}</button>`;
   html += `</div></div>`;
 
-  html += `<div class="sec"><h4>预设组件</h4>`;
-  for (const p of PRESETS) html += `<button class="preset-btn" data-preset="${p.name}">${p.name}</button>`;
-  html += `</div>`;
+  const presetCats = [];
+  PRESETS.forEach(p => { if (!presetCats.includes(p.cat)) presetCats.push(p.cat); });
+  for (const c of presetCats) {
+    html += `<div class="sec"><h4>预设 · ${c}</h4>`;
+    for (const p of PRESETS.filter(p => p.cat === c)) html += `<button class="preset-btn" data-preset="${p.name}">${p.name}</button>`;
+    html += `</div>`;
+  }
 
   html += `<div class="sec"><h4>Logo 贴纸</h4><div class="row">`;
   LOGOS.forEach((l, i) => html += `<button class="shape-btn" data-logo="${i}">${l.name}</button>`);
@@ -1328,19 +1564,137 @@ function pickImage(mode){
   };
   input.click();
 }
-function readImageFile(file, max, cb){
+/* ---------- 图片裁剪：所有导入图片先经过裁剪步骤 ---------- */
+const CROP = { img: null, ratio: 'free', lock: false, box: null, cb: null, drag: null };
+function openCropper(srcURL, cb, opts){
+  opts = opts || {};
+  CROP.cb = cb; CROP.lock = !!opts.lock;
+  const img = document.getElementById('crop-img');
+  const area = document.getElementById('crop-area');
+  img.onload = () => {
+    // 解锁/锁定比例按钮
+    document.querySelectorAll('#crop-ratios button').forEach(b => {
+      b.disabled = CROP.lock && b.dataset.cr !== (opts.ratio ? String(opts.ratio) : 'free');
+      b.classList.toggle('on', b.dataset.cr === String(opts.ratio || 'free'));
+    });
+    CROP.ratio = opts.ratio ? String(opts.ratio) : 'free';
+    if (CROP.lock && opts.ratio) {
+      // 固定比例：裁剪框铺满并适配该比例
+      const r = opts.ratio, iw = img.width, ih = img.height;
+      let bw = iw, bh = iw / r;
+      if (bh > ih) { bh = ih; bw = ih * r; }
+      CROP.box = { x: (iw - bw) / 2, y: (ih - bh) / 2, w: bw, h: bh };
+    } else {
+      CROP.box = { x: 0, y: 0, w: img.width, h: img.height };
+    }
+    layoutCropBox();
+    document.getElementById('crop-mask').classList.remove('hidden');
+  };
+  img.src = srcURL;
+}
+function layoutCropBox(){
+  const img = document.getElementById('crop-img');
+  const area = document.getElementById('crop-area');
+  const box = document.getElementById('crop-box');
+  const b = CROP.box;
+  // 裁剪框坐标基于 img 显示尺寸；img 与 area 居中对齐
+  const ox = (area.clientWidth - img.width) / 2, oy = (area.clientHeight - img.height) / 2;
+  box.style.left = (ox + b.x) + 'px'; box.style.top = (oy + b.y) + 'px';
+  box.style.width = b.w + 'px'; box.style.height = b.h + 'px';
+}
+function clampCropBox(){
+  const img = document.getElementById('crop-img');
+  const b = CROP.box, iw = img.width, ih = img.height;
+  const r = CROP.ratio === 'free' ? null : +CROP.ratio;
+  if (r && CROP.lock !== false && document.querySelector('#crop-ratios button.on')?.disabled) { /* locked ratio keeps box ratio */ }
+  b.w = Math.max(24, Math.min(b.w, iw)); b.h = Math.max(24, Math.min(b.h, ih));
+  b.x = Math.max(0, Math.min(b.x, iw - b.w)); b.y = Math.max(0, Math.min(b.y, ih - b.h));
+  if (r) { b.h = b.w / r; if (b.y + b.h > ih) { b.y = ih - b.h; b.x = Math.max(0, Math.min(b.x, iw - b.w)); } }
+  layoutCropBox();
+}
+function cropAreaPt(e){
+  const r = document.getElementById('crop-area').getBoundingClientRect();
+  const img = document.getElementById('crop-img');
+  return { x: e.clientX - r.left - (r.width - img.width) / 2, y: e.clientY - r.top - (r.height - img.height) / 2,
+    ax: e.clientX - r.left, ay: e.clientY - r.top };
+}
+function initCropEvents(){
+  const boxEl = document.getElementById('crop-box');
+  const area = document.getElementById('crop-area');
+  boxEl.addEventListener('pointerdown', e => {
+    const img = document.getElementById('crop-img');
+    const ch = e.target.dataset ? e.target.dataset.ch : null;
+    const p = cropAreaPt(e);
+    CROP.drag = { ch: ch || 'move', p0: p, b0: clone(CROP.box) };
+    e.preventDefault();
+  });
+  window.addEventListener('pointermove', e => {
+    if (!CROP.drag) return;
+    const img = document.getElementById('crop-img');
+    const p = cropAreaPt(e), d = CROP.drag, b0 = d.b0;
+    const r = CROP.ratio === 'free' ? null : +CROP.ratio;
+    if (d.ch === 'move') {
+      CROP.box.x = Math.max(0, Math.min(b0.x + p.x - d.p0.x, img.width - b0.w));
+      CROP.box.y = Math.max(0, Math.min(b0.y + p.y - d.p0.y, img.height - b0.h));
+    } else {
+      // 角点缩放
+      const dx = p.ax - d.p0.ax, dy = p.ay - d.p0.ay;
+      let w = b0.w, h = b0.h;
+      if (d.ch === 'se') { w = b0.w + dx; h = b0.h + dy; }
+      else if (d.ch === 'nw') { w = b0.w - dx; h = b0.h - dy; }
+      else if (d.ch === 'ne') { w = b0.w + dx; h = b0.h - dy; }
+      else if (d.ch === 'sw') { w = b0.w - dx; h = b0.h + dy; }
+      if (r) { w = Math.max(w, h * r); h = w / r; }
+      w = Math.max(24, w); h = Math.max(24, h);
+      if (r && d.ch === 'se' || d.ch === 'nw') { /* h follows w */ }
+      if (r) { h = w / r; }
+      let x = b0.x, y = b0.y;
+      if (d.ch === 'nw') { x = b0.x + b0.w - w; y = b0.y + b0.h - h; }
+      else if (d.ch === 'ne') { x = b0.x; y = b0.y + b0.h - h; }
+      else if (d.ch === 'sw') { x = b0.x + b0.w - w; y = b0.y; }
+      CROP.box = { x, y, w, h };
+      // 越界处理：按比例缩回
+      const iw2 = img.width, ih2 = img.height;
+      if (x < 0 || y < 0 || x + w > iw2 || y + h > ih2) {
+        const fit = Math.min(iw2 / w, ih2 / h, 1);
+        if (fit < 1) { CROP.box.w = n(w * fit); CROP.box.h = n(h * fit); CROP.box.x = Math.max(0, Math.min(x * fit, iw2 - CROP.box.w)); CROP.box.y = Math.max(0, Math.min(y * fit, ih2 - CROP.box.h)); }
+      }
+    }
+    clampCropBox();
+  });
+  window.addEventListener('pointerup', () => { CROP.drag = null; });
+}
+function closeCropper(){ document.getElementById('crop-mask').classList.add('hidden'); CROP.cb = null; }
+function cropConfirm(){
+  const img = document.getElementById('crop-img');
+  const b = CROP.box;
+  const sx = b.x * img.naturalWidth / img.width, sy = b.y * img.naturalHeight / img.height;
+  const sw = b.w * img.naturalWidth / img.width, sh = b.h * img.naturalHeight / img.height;
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(sw)); c.height = Math.max(1, Math.round(sh));
+  c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  const type = /png|svg|webp|gif/i.test(CROP.type || '') ? 'image/png' : 'image/jpeg';
+  const dataURL = c.toDataURL(type, 0.9);
+  const cb = CROP.cb;
+  closeCropper();
+  if (cb) cb(dataURL, { w: c.width, h: c.height });
+}
+function readImageFile(file, max, cb, opts){
+  CROP.type = file.type;
   const reader = new FileReader();
   reader.onload = () => {
+    // 先压缩到可控尺寸再进入裁剪（裁剪输出保持该分辨率）
     const img = new Image();
     img.onload = () => {
-      let w = img.width, h = img.height;
-      const scale = Math.min(1, max / Math.max(w, h));
-      w = Math.round(w * scale); h = Math.round(h * scale);
-      const c = document.createElement('canvas');
-      c.width = w; c.height = h;
-      c.getContext('2d').drawImage(img, 0, 0, w, h);
-      const type = /png|svg|webp|gif/i.test(file.type) ? 'image/png' : 'image/jpeg';
-      cb(c.toDataURL(type, 0.88));
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      if (scale < 1) {
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        openCropper(c.toDataURL('image/png'), cb, opts);
+      } else {
+        openCropper(reader.result, cb, opts);
+      }
     };
     img.src = reader.result;
   };
@@ -1352,9 +1706,35 @@ function replaceImage(el){
   input.onchange = () => {
     const f = input.files[0];
     if (!f) return;
-    readImageFile(f, 1400, dataURL => { el.src = dataURL; el.srcKind = null; renderStage(); toast('图片已更换'); });
+    // 图片框（groupKind=frame）：自由裁剪，框随图片比例自适应；
+    // 其他占位图（头像/横幅/播放器图区）：裁剪比例锁定为占位区比例
+    const opts = el.groupKind === 'frame' ? {} : { lock: true, ratio: el.w / el.h };
+    readImageFile(f, 1400, (dataURL, dims) => {
+      el.src = dataURL;
+      if (el.groupKind === 'frame' && dims) fitFrameToImage(el, dims.w, dims.h);
+      renderStage();
+      toast('图片已更换');
+    }, opts);
   };
   input.click();
+}
+/* 图片框：外框比例跟随图片比例（保持中心，内图等边距收缩） */
+function fitFrameToImage(imgEl, iw, ih){
+  const members = scene.elements.filter(m => m.gid === imgEl.gid);
+  const frame = members.find(m => m.kind === 'shape');
+  if (!frame) return;
+  const ar = iw / ih;
+  let W = frame.w, H = W / ar;
+  const maxH = scene.h * 0.92;
+  if (H > maxH) { H = maxH; W = H * ar; }
+  const cx = frame.x + frame.w / 2, cy = frame.y + frame.h / 2;
+  frame.x = n(cx - W / 2); frame.y = n(cy - H / 2);
+  frame.w = Math.round(W); frame.h = Math.round(H);
+  if (frame.rx != null) frame.rx = Math.min(frame.rx || 24, frame.w / 2, frame.h / 2);
+  const inset = imgEl._inset != null ? imgEl._inset : Math.round(frame.w * 0.06);
+  imgEl.x = frame.x + inset; imgEl.y = frame.y + inset;
+  imgEl.w = frame.w - inset * 2; imgEl.h = frame.h - inset * 2;
+  if (imgEl.rx != null) imgEl.rx = Math.max(6, (frame.rx || 16) - 8);
 }
 
 /* =====================================================
@@ -1469,7 +1849,7 @@ function wireNoSel(rp){
         scene.bgImage.src = d;
         renderStage();
         toast('背景图已设置');
-      });
+      }, { lock: true, ratio: scene.w / scene.h });
     };
     input.click();
   });
@@ -1618,6 +1998,7 @@ function wireText(rp, el){
       scene.elements.forEach(x => { if (x.linkKey === el.linkKey && x.id !== el.id) { x.content = ta.value; if (x._flowH != null) x._flowH = textMetrics(x).h; } });
     }
     flowAdjust(el);
+    presetFlow(el);
     renderStage();
   });
   rp.querySelectorAll('[data-chip2]').forEach(b => b.addEventListener('click', () => insertChip(ta, b.textContent)));
@@ -1625,7 +2006,7 @@ function wireText(rp, el){
     inp.addEventListener('input', () => {
       const k = inp.dataset.p;
       if (k === 'strokeWidth') { el.strokeWidth = +inp.value; const v = rp.querySelector('[data-v=strokeWidth]'); if (v) v.textContent = inp.value; }
-      else if (k === 'size') { el.size = Math.max(8, +inp.value || 8); flowAdjust(el); }
+      else if (k === 'size') { el.size = Math.max(8, +inp.value || 8); flowAdjust(el); presetFlow(el); }
       else el[k] = inp.value;
       renderStage();
     });
@@ -1807,6 +2188,29 @@ document.getElementById('scrim').addEventListener('click', closeDrawers);
 
 /* ---------- 事件绑定 ---------- */
 document.getElementById('btn-back').addEventListener('click', goHome);
+/* 裁剪弹窗 */
+document.querySelectorAll('#crop-ratios button').forEach(b => b.addEventListener('click', () => {
+  if (b.disabled) return;
+  document.querySelectorAll('#crop-ratios button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  CROP.ratio = b.dataset.cr;
+  const img = document.getElementById('crop-img');
+  const r = CROP.ratio === 'free' ? null : +CROP.ratio;
+  if (r) {
+    let bw = img.width, bh = img.width / r;
+    if (bh > img.height) { bh = img.height; bw = img.height * r; }
+    CROP.box = { x: (img.width - bw) / 2, y: (img.height - bh) / 2, w: bw, h: bh };
+    clampCropBox();
+  }
+}));
+document.getElementById('crop-ok').addEventListener('click', cropConfirm);
+document.getElementById('crop-original').addEventListener('click', () => {
+  const img = document.getElementById('crop-img');
+  CROP.box = { x: 0, y: 0, w: img.width, h: img.height };
+  cropConfirm();
+});
+document.getElementById('crop-cancel').addEventListener('click', () => { closeCropper(); toast('已取消'); });
+initCropEvents();
 document.getElementById('btn-templates').addEventListener('click', goTemplates);
 document.getElementById('btn-drafts').addEventListener('click', openDraftModal);
 document.getElementById('btn-modal-close').addEventListener('click', () => document.getElementById('modal-mask').classList.add('hidden'));
