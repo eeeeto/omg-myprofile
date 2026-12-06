@@ -810,18 +810,20 @@ const TEMPLATES = [
       const s = blankScene('#ffffff');
       s.templateRatio = '3:4';
       s.lockedRatio = '3:4';
-      s.theme = { accent: '#1d9bf0', bg: '#ffffff', labels: { accent: '主题色', bg: '页面底色' } };
+      s.theme = makeTheme(
+        { accent:'#1d9bf0', accent2:'#8ec5fc', text:'#0f1419', sub:'#536471', bg:'#ffffff' },
+        { accent:'主题色', accent2:'渐变辅色', text:'正文颜色', sub:'次要文字', bg:'页面底色' });
       s.elements = [
         T('image', { src: phBanner(), x:0, y:0, w:600, h:180, mask:'none', filter:'none', stroke:'#ffffff', strokeWidth:0, themeKey:'accent', srcKind:'banner' }),
         T('image', { src: phAvatar('🌸'), x:36, y:126, w:120, h:120, mask:'circle', filter:'none', stroke:'#ffffff', strokeWidth:6, themeKey:'accent', srcKind:'avatar', srcLetter:'🌸' }),
-        T('text', { content:'你的名字', x:36, y:268, size:26, bold:true, font:'hei', color:'#0f1419' }),
-        T('text', { content:'@yourname', x:36, y:304, size:16, font:'hei', color:'#536471' }),
-        T('text', { content:'˚⊹♡˖ 𝐀𝐛𝐨𝐮𝐭 𝐦𝐞 .♡⁺⊹\n🌸 日常分享 / 追星 / 美食探店\n📍 China · 🎂 2000.01.01', x:36, y:334, size:16, font:'hei', color:'#0f1419' }),
-        T('text', { content:'512 正在关注　　1024 关注者', x:36, y:426, size:16, font:'hei', color:'#536471' }),
-        T('shape', { shape:'roundrect', x:36, y:462, w:150, h:46, rx:23, fill:'#1d9bf0', fillOpacity:1, stroke:'#1d9bf0', strokeWidth:0, themeKey:'accent', themeApply:'fill' }),
-        T('text', { content:'＋ 关注', x:111, y:473, size:18, bold:true, font:'hei', color:'#ffffff', align:'center' }),
-        T('shape', { shape:'rect', x:36, y:536, w:528, h:1.5, fill:'#eff3f4', fillOpacity:1, stroke:'#eff3f4', strokeWidth:0 }),
-        T('text', { content:'·͜•ᜊ ℳy ℋome ᜊ•͜·', x:36, y:566, size:24, font:'script', color:'#0f1419' }),
+        T('text', { content:'你的名字', x:36, y:264, size:26, bold:true, font:'hei', color:'#0f1419' }),
+        T('text', { content:'@yourname', x:36, y:296, size:16, font:'hei', color:'#536471' }),
+        T('text', { content:'˚⊹♡˖ 𝐀𝐛𝐨𝐮𝐭 𝐦𝐞 .♡⁺⊹\n🌸 日常分享 / 追星 / 美食探店\n📍 China · 🎂 2000.01.01', x:36, y:322, size:16, font:'hei', color:'#0f1419' }),
+        T('text', { content:'512 正在关注　　1024 关注者', x:36, y:398, size:16, font:'hei', color:'#536471' }),
+        T('shape', { shape:'roundrect', x:36, y:434, w:150, h:46, rx:23, fill:'#1d9bf0', fillOpacity:1, stroke:'#1d9bf0', strokeWidth:0, themeKey:'accent', themeApply:'fill' }),
+        T('text', { content:'＋ 关注', x:111, y:445, size:18, bold:true, font:'hei', color:'#ffffff', align:'center' }),
+        T('shape', { shape:'rect', x:36, y:500, w:528, h:1.5, fill:'#eff3f4', fillOpacity:1, stroke:'#eff3f4', strokeWidth:0 }),
+        T('text', { content:'·͜•ᜊ ℳy ℋome ᜊ•͜·', x:36, y:528, size:24, font:'script', color:'#0f1419' }),
       ];
       return s;
     },
@@ -832,7 +834,9 @@ const TEMPLATES = [
       const s = blankScene('#ffffff');
       s.templateRatio = '4:3';
       s.lockedRatio = '4:3';
-      s.theme = { accent: '#f27ba9', bg: '#ffffff', labels: { accent: '主题色', bg: '页面底色' } };
+      s.theme = makeTheme(
+        { accent:'#f27ba9', accent2:'#f9c1d9', text:'#0f1419', sub:'#536471', bg:'#ffffff' },
+        { accent:'主题色', accent2:'渐变辅色', text:'正文颜色', sub:'次要文字', bg:'页面底色' });
       s.elements = [
         /* ===== 左侧导航栏 ===== */
         T('text', { content:'𝕏', x:24, y:10, size:30, bold:true, font:'hei', color:'#0f1419' }),
@@ -852,9 +856,9 @@ const TEMPLATES = [
         T('shape', { shape:'roundrect', x:424, y:146, w:116, h:32, rx:16, fill:'#ffffff', fillOpacity:1, stroke:'#cfd9de', strokeWidth:1.2 }),
         T('text', { content:'编辑个人资料', x:482, y:154, size:12, bold:true, font:'hei', color:'#0f1419', align:'center' }),
         T('text', { content:'你的名字', x:198, y:234, size:20, bold:true, font:'hei', color:'#0f1419', linkKey:'name' }),
-        T('shape', { shape:'circle', x:292, y:238, w:18, h:18, fill:'#1d9bf0', fillOpacity:1, stroke:'#1d9bf0', strokeWidth:0 }),
+        T('shape', { shape:'circle', x:292, y:238, w:18, h:18, fill:'#1d9bf0', fillOpacity:1, stroke:'#1d9bf0', strokeWidth:0, themeKey:'accent', themeApply:'fill' }),
         T('text', { content:'✓', x:301, y:240, size:12, bold:true, font:'hei', color:'#ffffff', align:'center' }),
-        T('text', { content:'获得认证', x:316, y:240, size:12, bold:true, font:'hei', color:'#1d9bf0' }),
+        T('text', { content:'获得认证', x:316, y:240, size:12, bold:true, font:'hei', color:'#1d9bf0', themeKey:'accent', themeApply:'color' }),
         T('text', { content:'@yourname', x:198, y:268, size:14, font:'hei', color:'#536471', linkKey:'handle' }),
         T('text', { content:'🌐 在这里写你的简介', x:198, y:294, size:14, font:'hei', color:'#0f1419' }),
         T('text', { content:'lit.link/yourname', x:198, y:320, size:14, font:'hei', color:'#1d9bf0' }),
@@ -866,7 +870,7 @@ const TEMPLATES = [
         T('text', { content:'回复', x:278, y:442, size:14, font:'hei', color:'#536471' }),
         T('text', { content:'转贴', x:356, y:442, size:14, font:'hei', color:'#536471' }),
         T('text', { content:'媒体', x:434, y:442, size:14, font:'hei', color:'#536471' }),
-        T('shape', { shape:'roundrect', x:198, y:464, w:44, h:3, rx:1.5, fill:'#1d9bf0', fillOpacity:1, stroke:'#1d9bf0', strokeWidth:0 }),
+        T('shape', { shape:'roundrect', x:198, y:464, w:44, h:3, rx:1.5, fill:'#1d9bf0', fillOpacity:1, stroke:'#1d9bf0', strokeWidth:0, themeKey:'accent', themeApply:'fill' }),
         /* ===== 帖子（可编辑正文 + 可上传图片） ===== */
         T('image', { src: phAvatar('🌷','#f9c1d9','#f27ba9'), x:198, y:478, w:34, h:34, mask:'circle', filter:'none', stroke:'#ffffff', strokeWidth:0, themeKey:'accent', srcKind:'avatar', srcLetter:'🌷' }),
         T('text', { content:'你的名字', x:240, y:477, size:12.5, bold:true, font:'hei', color:'#0f1419', linkKey:'name' }),
@@ -897,7 +901,7 @@ const TEMPLATES = [
         T('shape', { shape:'rect', x:578, y:280, w:212, h:1, fill:'#eff3f4', fillOpacity:1, stroke:'#eff3f4', strokeWidth:0 }),
         T('text', { content:'有什么新鲜事', x:578, y:296, size:16, bold:true, font:'hei', color:'#0f1419' }),
         T('text', { content:'アプリなのの最新情報をお届け', x:578, y:324, size:13, bold:true, font:'hei', color:'#0f1419' }),
-        T('text', { content:'公式セミナー開催! 誌に込み画面をタップ', x:578, y:344, size:12, font:'hei', color:'#536471' }),
+        T('text', { content:'公式セミナー開催のお知らせ', x:578, y:344, size:12, font:'hei', color:'#536471' }),
         T('text', { content:'Promoted by X for SMB Japan', x:578, y:362, size:11, font:'hei', color:'#7a7a82' }),
         T('shape', { shape:'rect', x:578, y:380, w:212, h:1, fill:'#eff3f4', fillOpacity:1, stroke:'#eff3f4', strokeWidth:0 }),
         T('text', { content:'日本の趨勢', x:578, y:396, size:13, bold:true, font:'hei', color:'#0f1419' }),
@@ -917,13 +921,15 @@ const TEMPLATES = [
       const s = blankScene('#ffffff');
       s.templateRatio = '3:4';
       s.lockedRatio = '3:4';
-      s.theme = { accent: '#fd6585', bg: '#ffffff', labels: { accent: '主题色', bg: '页面底色' } };
+      s.theme = makeTheme(
+        { accent:'#fd6585', accent2:'#fd8f5f', text:'#333333', sub:'#9aa0a6', card:'#f2f3f5', bg:'#ffffff' },
+        { accent:'主题色', accent2:'渐变辅色', text:'正文颜色', sub:'次要文字', card:'卡片底色', bg:'页面底色' });
       s.elements = [
         T('image', { src: phCover(), x:0, y:0, w:600, h:190, mask:'none', filter:'none', stroke:'#ffffff', strokeWidth:0, themeKey:'accent', srcKind:'cover' }),
         T('image', { src: phAvatar('☁','#ffc3a0','#ff8177'), x:26, y:136, w:110, h:110, mask:'circle', filter:'none', stroke:'#ffffff', strokeWidth:5, themeKey:'accent', srcKind:'avatar', srcLetter:'☁' }),
         T('text', { content:'昵称Aria', x:150, y:178, size:24, bold:true, font:'hei', color:'#333333' }),
-        T('shape', { shape:'circle', x:266, y:162, w:22, h:22, fill:'#fd6585', fillOpacity:1, stroke:'#fd6585', strokeWidth:0, themeKey:'accent', themeApply:'fill' }),
-        T('text', { content:'V', x:277, y:167, size:14, bold:true, font:'hei', color:'#ffffff', align:'center' }),
+        T('shape', { shape:'circle', x:266, y:182, w:22, h:22, fill:'#fd6585', fillOpacity:1, stroke:'#fd6585', strokeWidth:0, themeKey:'accent', themeApply:'fill' }),
+        T('text', { content:'V', x:277, y:184, size:14, bold:true, font:'hei', color:'#ffffff', align:'center' }),
         T('text', { content:'关注 128 ｜ 粉丝 2.3万', x:150, y:212, size:14, font:'hei', color:'#9aa0a6' }),
         T('text', { content:'𝜗𝜚𝙰𝚋𝚘𝚞𝚝 𝚖𝚎·̩͙ ₊˚⊹\n✦ 生活碎片记录 ✦\n☕ coffee / 🎧 music', x:26, y:272, size:16, font:'hei', color:'#333333' }),
         T('shape', { shape:'roundrect', x:26, y:362, w:548, h:210, rx:16, fill:'#f2f3f5', fillOpacity:1, stroke:'#f2f3f5', strokeWidth:0 }),
@@ -941,7 +947,9 @@ const TEMPLATES = [
       const s = blankScene('#fafafa');
       s.templateRatio = '3:4';
       s.lockedRatio = '3:4';
-      s.theme = { accent: '#e1306c', bg: '#fafafa', labels: { accent: '主题色', bg: '页面底色' } };
+      s.theme = makeTheme(
+        { accent:'#e1306c', accent2:'#f9748f', text:'#262626', sub:'#555555', card:'#e9e9eb', bg:'#fafafa' },
+        { accent:'主题色', accent2:'渐变辅色', text:'正文颜色', sub:'次要文字', card:'格子底色', bg:'页面底色' });
       const els = [
         T('shape', { shape:'circle', x:20, y:22, w:96, h:96, fill:'none', fillOpacity:1, stroke:'#e1306c', strokeWidth:3, themeKey:'accent', themeApply:'stroke' }),
         T('image', { src: phAvatar('🎀','#f78ca0','#f9748f'), x:28, y:30, w:80, h:80, mask:'circle', filter:'none', stroke:'#fafafa', strokeWidth:4, themeKey:'accent', srcKind:'avatar', srcLetter:'🎀' }),
@@ -962,25 +970,24 @@ const TEMPLATES = [
     },
   },
   {
-    id: 'litlink', name: '仿LitLink主页', tag: 'Linktree / lit.link 风格 · 竖版 3:4', ratio: '3:4',
+    id: 'litlink', name: '仿LitLink主页', tag: 'Linktree / lit.link 风格 · 板块长图', ratio: 'lit',
     build(){
       const s = blankScene('#f3efff');
-      s.templateRatio = '3:4';
-      s.lockedRatio = '3:4';
-      s.theme = { accent: '#7a5cff', bg: '#f3efff', labels: { accent: '主题色', bg: '页面底色' } };
+      s.ratio = 'lit'; s.w = 600; s.h = 640;
+      s.templateRatio = 'lit';
+      s.lockedRatio = 'lit';
+      s.litMode = true;
+      s.theme = makeTheme(
+        { accent:'#7a5cff', accent2:'#fbc2eb', text:'#2b2140', btn:'#171717', bg:'#f3efff' },
+        { accent:'主题色', accent2:'渐变辅色', text:'标题文字', btn:'按钮文字', bg:'页面底色' });
       const els = [
-        T('image', { src: phAvatar('💜','#a18cd1','#fbc2eb'), x:230, y:66, w:140, h:140, mask:'circle', filter:'none', stroke:'#ffffff', strokeWidth:6, themeKey:'accent', srcKind:'avatar', srcLetter:'💜' }),
-        T('text', { content:'@yourname', x:300, y:252, size:24, bold:true, font:'hei', color:'#2b2140', align:'center' }),
-        T('text', { content:'♡ 𝒶𝓁𝓁 𝓂𝓎 𝓁𝒾𝓃𝓴𝓈 ♡', x:300, y:290, size:17, font:'script', color:'#7a5cff', align:'center', themeKey:'accent', themeApply:'color' }),
+        T('image', { src: phAvatar('💜','#a18cd1','#fbc2eb'), x:230, y:60, w:140, h:140, mask:'circle', filter:'none', stroke:'#ffffff', strokeWidth:6, themeKey:'accent', srcKind:'avatar', srcLetter:'💜' }),
+        T('text', { content:'@yourname', x:300, y:238, size:24, bold:true, font:'hei', color:'#2b2140', align:'center' }),
+        T('text', { content:'♡ 𝒶𝓁𝓁 𝓂𝓎 𝓁𝒾𝓃𝓴𝓈 ♡', x:300, y:278, size:17, font:'script', color:'#7a5cff', align:'center', themeKey:'accent', themeApply:'color' }),
+        T('text', { content:'·͜•ᜊ lit.link ᜊ•͜·', x:300, y:0, size:18, font:'script', color:'#7a5cff', align:'center', themeKey:'accent', themeApply:'color', litFooter:true }),
       ];
-      const links = ['🎀 我的微博', '📸 Instagram', '🎵 抖音', '✉️ 联系我'];
-      links.forEach((txt, i) => {
-        const y = 348 + i * 84;
-        els.push(T('shape', { shape:'roundrect', x:100, y, w:400, h:58, rx:29, fill:'#ffffff', fillOpacity:1, stroke:'#171717', strokeWidth:2, themeKey:'accent', themeApply:'stroke' }));
-        els.push(T('text', { content: txt, x:300, y: y+19, size:18, bold:true, font:'hei', color:'#171717', align:'center', themeKey:'accent', themeApply:'color' }));
-      });
-      els.push(T('text', { content:'·͜•ᜊ lit.link ᜊ•͜·', x:300, y:724, size:18, font:'script', color:'#7a5cff', align:'center', themeKey:'accent', themeApply:'color' }));
       s.elements = els;
+      litInitSections(s); // 示例板块 + 长图高度
       return s;
     },
   },
@@ -990,11 +997,14 @@ const TEMPLATES = [
       const s = blankScene('#fdfdfd');
       s.templateRatio = '9:16';
       s.lockedRatio = '9:16';
+      s.theme = makeTheme(
+        { time:'#5b5b60', date:'#7c7c80', bg:'#fdfdfd' },
+        { time:'时间颜色', date:'日期颜色', bg:'背景色' });
       const els = [];
       statusBarPush(els, { w: 540, y: 30, color: '#3a3a3e', carrier: '中国联通' });
       /* 日期与时间（点击即可修改） */
-      els.push(T('text', { content:'9月15日周二 · 丙午年八月初五', x:270, y:120, size:25, bold:true, font:'hei', color:'#7c7c80', align:'center' }));
-      els.push(T('text', { content:'12:16', x:270, y:152, size:150, bold:true, font:'hei', color:'#5b5b60', align:'center' }));
+      els.push(T('text', { content:'12月7日周一 · 丙午年冬月', x:270, y:120, size:25, bold:true, font:'hei', color:'#7c7c80', align:'center' }));
+      els.push(T('text', { content:'5:20', x:270, y:152, size:150, bold:true, font:'hei', color:'#5b5b60', align:'center' }));
       /* 底部：手电筒 / 相机 快捷钮 + Home 条 */
       els.push(T('shape', { shape:'circle', x:52, y:826, w:76, h:76, fill:'#e7e7ea', fillOpacity:1, stroke:'#dcdce0', strokeWidth:1 }));
       els.push(T('shape', { shape:'path', x:74, y:842, w:28, h:44, fill:'#3a3a3e', fillOpacity:1, stroke:'#3a3a3e', strokeWidth:0, d:TORCH_D, vb:24, fillRule:'evenodd' }));
@@ -1011,7 +1021,9 @@ const TEMPLATES = [
       const s = blankScene('#ededed');
       s.templateRatio = '9:16';
       s.lockedRatio = '9:16';
-      s.theme = { accent: '#95ec69', bg: '#ededed', labels: { accent: '气泡主色', bg: '聊天背景' } };
+      s.theme = makeTheme(
+        { accent:'#95ec69', accent2:'#f9c1d9', text:'#1c1c1e', sub:'#9a9aa0', bg:'#ededed' },
+        { accent:'气泡主色', accent2:'头像辅色', text:'文字颜色', sub:'次要文字', bg:'聊天背景' });
       const els = [];
       /* 顶部导航 */
       els.push(T('shape', { shape:'rect', x:0, y:0, w:540, h:98, fill:'#ffffff', fillOpacity:1, stroke:'#ffffff', strokeWidth:0 }));
@@ -1047,7 +1059,9 @@ const TEMPLATES = [
       const s = blankScene('#eef0f3');
       s.templateRatio = '9:16';
       s.lockedRatio = '9:16';
-      s.theme = { accent: '#6b7fa3', bg: '#eef0f3', labels: { accent: '主题色', bg: '页面底色' } };
+      s.theme = makeTheme(
+        { accent:'#6b7fa3', accent2:'#2c2c2e', text:'#26262a', sub:'#5b5b60', dark:'#0a0a0b', bg:'#eef0f3' },
+        { accent:'主题色', accent2:'头像辅色', text:'正文颜色', sub:'次要文字', dark:'顶部底色', bg:'页面底色' });
       const els = [];
       /* 顶部黑色区域 + 状态栏 + 右上图标 */
       els.push(T('shape', { shape:'rect', x:0, y:0, w:540, h:310, fill:'#0a0a0b', fillOpacity:1, stroke:'#0a0a0b', strokeWidth:0 }));
@@ -1121,7 +1135,9 @@ const TEMPLATES = [
       s.lockedRatio = '9:16';
       s.bgModeEnabled = true;
       s.bgBanner = true;
-      s.theme = { accent: '#d33a31', bg: '#141416', labels: { accent: '主题色', bg: '页面底色' } };
+      s.theme = makeTheme(
+        { accent:'#d33a31', accent2:'#333338', text:'#ffffff', sub:'#8a8d94', bg:'#141416' },
+        { accent:'主题色', accent2:'头像辅色', text:'主要文字', sub:'次要文字', bg:'页面底色' });
       const els = [];
       statusBarPush(els, { w: 540, y: 28, color: '#ffffff', time: '20:15' });
       els.push(T('image', { src: phAvatar('★','#333338','#5a5a60'), x:205, y:76, w:130, h:130, mask:'circle', filter:'none', stroke:'#ffffff', strokeWidth:0, srcKind:'avatar', srcLetter:'★' }));
@@ -1133,9 +1149,17 @@ const TEMPLATES = [
       els.push(T('text', { content:'收藏', x:390, y:306, size:16, font:'hei', color:'#8a8d94', align:'center' }));
       els.push(T('shape', { shape:'roundrect', x:118, y:332, w:64, h:3, rx:1.5, fill:'#d33a31', fillOpacity:1, stroke:'#d33a31', strokeWidth:0, themeKey:'accent', themeApply:'fill' }));
       els.push(T('shape', { shape:'rect', x:0, y:348, w:540, h:1, fill:'#2a2a2e', fillOpacity:1, stroke:'#2a2a2e', strokeWidth:0 }));
+      /* 名片下方 · 四图卡片（底图始终与页面背景图共用） */
+      els.push(T('image', { src: phNmCardBg(), x:20, y:366, w:500, h:168, mask:'roundrect', rx:14, filter:'none', stroke:'#ffffff', strokeWidth:0, srcKind:'nmCardBg' }));
+      els.push(T('shape', { shape:'roundrect', x:20, y:366, w:500, h:168, rx:14, fill:'#000000', fillOpacity:0.42, stroke:'#3a3a3e', strokeWidth:1 }));
+      for (let i = 0; i < 4; i++) {
+        const ix = 36 + i * 120;
+        els.push(T('image', { src: phNmPic(), x: ix, y: 382, w: 108, h: 108, mask:'roundrect', rx:10, filter:'none', stroke:'#ffffff', strokeWidth:0, srcKind:'nmPic' }));
+        els.push(T('text', { content:'歌单描述', x: ix + 54, y: 498, size:12, font:'hei', color:'#d8d8dc', align:'center' }));
+      }
       /* 示例文案条目 */
-      els.push(T('text', { content:'把今天循环最多的一首歌记在这里', x:40, y:376, size:15, font:'hei', color:'#e8e8ea' }));
-      els.push(T('text', { content:'1小时前', x:40, y:402, size:11, font:'hei', color:'#8a8d94' }));
+      els.push(T('text', { content:'把今天循环最多的一首歌记在这里', x:40, y:562, size:15, font:'hei', color:'#e8e8ea' }));
+      els.push(T('text', { content:'1小时前', x:40, y:588, size:11, font:'hei', color:'#8a8d94' }));
       els.push(T('text', { content:'从左侧「网易云」预设添加歌单条目或文案条目', x:270, y:908, size:12, font:'hei', color:'#6a6a70', align:'center' }));
       s.elements = els;
       return s;
@@ -1147,7 +1171,9 @@ const TEMPLATES = [
       const s = blankScene('#ffffff');
       s.templateRatio = '9:16';
       s.lockedRatio = '9:16';
-      s.theme = { accent: '#d0a13c', bg: '#ffffff', labels: { accent: '主题色', bg: '背景色' } };
+      s.theme = makeTheme(
+        { accent:'#d0a13c', text:'#2c2c30', bg:'#ffffff' },
+        { accent:'主题色', text:'正文颜色', bg:'背景色' });
       const els = [];
       /* 顶部导航：返回 + 标题 + 分享 / 更多 */
       els.push(pathIcon(22, 56, 20, 22, CHEV_L_D, '#d0a13c', { stroke: true, sw: 2.2 }));
@@ -1183,23 +1209,53 @@ function hexMix(a, b, t){
   return '#' + pa.map((v,i) => Math.round(v + (pb[i]-v)*t).toString(16).padStart(2,'0')).join('');
 }
 function regenSrc(el, th){
-  const a = th.accent;
-  if (el.srcKind === 'banner') return phBanner(hexMix(a,'#ffffff',0.45), a);
-  if (el.srcKind === 'cover')  return phCover(hexMix(a,'#ffffff',0.45), a);
-  if (el.srcKind === 'avatar') return phAvatar(el.srcLetter || '🌸', hexMix(a,'#ffffff',0.55), a);
+  const a = th.accent, a2 = th.accent2 || a;
+  if (el.srcKind === 'banner') return phBanner(hexMix(a,'#ffffff',0.45), a2);
+  if (el.srcKind === 'cover')  return phCover(hexMix(a,'#ffffff',0.45), a2);
+  if (el.srcKind === 'avatar') return phAvatar(el.srcLetter || '🌸', hexMix(a,'#ffffff',0.55), a2);
   return el.src;
 }
+/* 占位图（内置 SVG）可由主题重新生成；用户上传的照片不会被覆盖 */
+function isPlaceholderSrc(src){ return typeof src === 'string' && src.indexOf('data:image/svg+xml') === 0; }
+/* 构造主题：defs 为各颜色角色默认值，labels 为面板显示名 */
+function makeTheme(defs, labels){
+  const t = Object.assign({}, defs);
+  t.defaults = Object.assign({}, defs);
+  t.labels = labels;
+  return t;
+}
+/* 高自由度主题配色：
+   1) 带 themeKey/themeApply 的元素按显式标记应用；
+   2) 其余元素自动匹配「默认色」：文字颜色 / 形状填充 / 描边与默认角色同色则跟随主题；
+   3) 内置 SVG 占位图（横幅/头像/封面）按主题色重新生成 */
 function applyTheme(){
   const th = scene.theme;
   if (!th) return;
   if (th.bg) scene.bg.c1 = th.bg;
+  const defs = th.defaults || {};
+  const defKeys = Object.keys(defs);
+  const matchKey = v => defKeys.find(k => typeof defs[k] === 'string' && defs[k].toLowerCase() === String(v || '').toLowerCase());
   for (const el of scene.elements) {
-    if (!el.themeKey || th[el.themeKey] == null) continue;
-    const v = th[el.themeKey];
-    if (el.srcKind) { el.src = regenSrc(el, th); continue; }
-    if (el.themeApply === 'fill') el.fill = v;
-    else if (el.themeApply === 'color') el.color = v;
-    else if (el.themeApply === 'stroke') el.stroke = v;
+    if (el.srcKind) {
+      if (isPlaceholderSrc(el.src) && (defKeys.includes('accent') || (el.themeKey && th[el.themeKey] != null))) el.src = regenSrc(el, th);
+      if (el.strokeWidth > 0 && el.stroke) { const ks = matchKey(el.stroke); if (ks) el.stroke = th[ks]; }
+      continue;
+    }
+    if (el.themeKey && th[el.themeKey] != null) {
+      const v = th[el.themeKey];
+      if (el.themeApply === 'fill') el.fill = v;
+      else if (el.themeApply === 'color') el.color = v;
+      else if (el.themeApply === 'stroke') el.stroke = v;
+      continue;
+    }
+    if (el.kind === 'text') {
+      const k = matchKey(el.color);
+      if (k) el.color = th[k];
+      if (el.strokeWidth > 0 && el.strokeColor) { const k2 = matchKey(el.strokeColor); if (k2) el.strokeColor = th[k2]; }
+    } else if (el.kind === 'shape') {
+      if (el.fill && el.fill !== 'none') { const k = matchKey(el.fill); if (k) el.fill = th[k]; }
+      if (el.strokeWidth > 0 && el.stroke && el.stroke !== 'none') { const ks = matchKey(el.stroke); if (ks) el.stroke = th[ks]; }
+    }
   }
 }
 
@@ -1262,6 +1318,7 @@ const PRESETS = [
   { name: '微信消息对', cat: '聊天', icon: 'chat', catIcon: 'chat', apply(){ makeBubblePreset('left', '#ffffff', '在吗？'); makeBubblePreset('right', '#95ec69', '在的，怎么了？'); } },
   { name: '歌单条目', cat: '网易云', icon: 'music', catIcon: 'music', apply(){ makeNmPlaylist(); } },
   { name: '文案条目', cat: '网易云', icon: 'music', catIcon: 'music', apply(){ makeNmText(); } },
+  { name: '四图卡片', cat: '网易云', icon: 'image', catIcon: 'music', apply(){ makeNmCard(); } },
   { name: '列表小组件', cat: '小组件', icon: 'box', catIcon: 'box', apply(){ makeListWidget(); } },
   { name: '灰底文字', cat: '备忘录', icon: 'type', catIcon: 'list', apply(){ makeGrayText(); } },
   { name: '清单列表', cat: '备忘录', icon: 'list', catIcon: 'list', apply(){ makeChecklist(); } },
@@ -1461,6 +1518,42 @@ function makeNmText(){
     makeText({ content: '刚刚', x, y: y + 26, size: 11, font: 'hei', color: '#8a8d94', gid: g, groupKind: 'nmEntry' }),
   ]);
 }
+/* ---------- 网易云四图卡片（底图与页面背景图共用） ---------- */
+function phNmCardBg(){
+  return phSVG(500, 168, `<defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#34343c"/><stop offset="1" stop-color="#1c1c20"/></linearGradient></defs>
+    <rect width="500" height="168" fill="url(#ng)"/>
+    <circle cx="440" cy="20" r="60" fill="#ffffff" opacity="0.05"/>`);
+}
+function phNmPic(){
+  return phSVG(108, 108, `<defs><linearGradient id="np" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3c3c44"/><stop offset="1" stop-color="#28282e"/></linearGradient></defs>
+    <rect width="108" height="108" fill="url(#np)"/>
+    <circle cx="54" cy="50" r="22" fill="none" stroke="#5a5a62" stroke-width="3"/>
+    <circle cx="54" cy="50" r="4" fill="#5a5a62"/>`);
+}
+/* 背景图变化时，所有四图卡片的底图同步（始终共用同一张背景） */
+function syncNmCardBg(){
+  const src = (scene.bgImage && scene.bgImage.src) || '';
+  scene.elements.forEach(el => { if (el.srcKind === 'nmCardBg') el.src = src || phNmCardBg(); });
+}
+function makeNmCard(){
+  const W = 500, H = 168;
+  const x = Math.round((scene.w - W) / 2);
+  const y = presetStackY('nmCard', H, 366);
+  const g = uid();
+  const bgSrc = (scene.bgImage && scene.bgImage.src) || phNmCardBg();
+  const els = [
+    makeImage({ src: bgSrc, x, y, w: W, h: H, mask: 'roundrect', rx: 14, filter: 'none', stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'nmCard', srcKind: 'nmCardBg' }),
+    makeShape('roundrect', { x, y, w: W, h: H, rx: 14, fill: '#000000', fillOpacity: 0.42, stroke: '#3a3a3e', strokeWidth: 1, gid: g, groupKind: 'nmCard', container: true }),
+  ];
+  for (let i = 0; i < 4; i++) {
+    const ix = x + 16 + i * 120;
+    els.push(makeImage({ src: phNmPic(), x: ix, y: y + 16, w: 108, h: 108, mask: 'roundrect', rx: 10, filter: 'none', stroke: '#ffffff', strokeWidth: 0, gid: g, groupKind: 'nmCard', srcKind: 'nmPic' }));
+    els.push(makeText({ content: '歌单描述', x: ix + 54, y: y + 132, size: 12, font: 'hei', color: '#d8d8dc', align: 'center', gid: g, groupKind: 'nmCard' }));
+  }
+  addElements(els);
+}
 
 /* ---------- 备忘录预设：灰底文字 / 清单列表 ---------- */
 function presetStackY(kind, h, def){
@@ -1495,6 +1588,167 @@ function makeChecklist(){
     y += rh + 22;
   });
   addElements(els);
+}
+
+/* ---------- LitLink 板块长图系统 ---------- */
+const LIT_GAP = 24, LIT_X = 100, LIT_W = 400, LIT_HEADER_BOTTOM = 306;
+/* 生成一个板块（els + 高度）；type: spacer / img1 / img3 / img4 / text / button */
+function litBuildSection(type, y, opts){
+  const g = uid();
+  const els = [];
+  let h = 0;
+  if (type === 'spacer') {
+    h = 64;
+    els.push(T('shape', { shape:'rect', x:LIT_X, y, w:LIT_W, h, fill:'none', fillOpacity:0, stroke:'#c9c2ee', strokeWidth:0, gid:g, groupKind:'litsec', secType:'spacer', container:true }));
+  } else if (type === 'img1') {
+    h = 250;
+    els.push(T('image', { src: phFramePlaceholder(false, LIT_W, h), x:LIT_X, y, w:LIT_W, h, mask:'roundrect', rx:14, filter:'none', stroke:'#ffffff', strokeWidth:0, gid:g, groupKind:'litsec', secType:'img1', srcKind:'litimg', container:true }));
+  } else if (type === 'img3') {
+    h = 126;
+    [0, 137, 274].forEach(px => els.push(T('image', { src: phFramePlaceholder(false, 126, 126), x:LIT_X+px, y, w:126, h:126, mask:'roundrect', rx:10, filter:'none', stroke:'#ffffff', strokeWidth:0, gid:g, groupKind:'litsec', secType:'img3', srcKind:'litimg' })));
+  } else if (type === 'img4') {
+    h = 91;
+    [0, 103, 206, 309].forEach(px => els.push(T('image', { src: phFramePlaceholder(false, 91, 91), x:LIT_X+px, y, w:91, h:91, mask:'roundrect', rx:10, filter:'none', stroke:'#ffffff', strokeWidth:0, gid:g, groupKind:'litsec', secType:'img4', srcKind:'litimg' })));
+  } else if (type === 'text') {
+    const align = (opts && opts.align) || 'left';
+    els.push(T('text', { content:'输入文字', x: align === 'center' ? 300 : LIT_X, y, size:17, font:'hei', color:'#2b2140', align, gid:g, groupKind:'litsec', secType:'text' }));
+    h = 24;
+  } else if (type === 'button') {
+    h = 58;
+    els.push(T('shape', { shape:'roundrect', x:LIT_X, y, w:LIT_W, h, rx:29, fill:'#ffffff', fillOpacity:1, stroke:'#171717', strokeWidth:2, themeKey:'accent', themeApply:'stroke', gid:g, groupKind:'litsec', secType:'button', container:true }));
+    els.push(T('shape', { shape:'path', x:LIT_X+26, y:y+17, w:24, h:24, d:HEART_D, vb:100, fill:'#7a5cff', fillOpacity:1, stroke:'#7a5cff', strokeWidth:0, themeKey:'accent', themeApply:'fill', gid:g, groupKind:'litsec', secType:'button', secRole:'icon' }));
+    els.push(T('text', { content:(opts && opts.label) || '按钮文字', x:LIT_X+62, y:y+19, size:18, bold:true, font:'hei', color:'#171717', gid:g, groupKind:'litsec', secType:'button' }));
+  }
+  return { els, h };
+}
+/* 模板初始示例板块并计算首屏高度 */
+function litInitSections(s){
+  let y = LIT_HEADER_BOTTOM + LIT_GAP;
+  const add = (type, opts) => {
+    const sec = litBuildSection(type, y, opts);
+    sec.els.forEach(e => {
+      e.homeY = e.y;
+      if (e.kind === 'text') e._flowH = textMetrics(e).h; else e.homeH = e.h;
+      s.elements.push(e);
+    });
+    y += sec.h + LIT_GAP;
+  };
+  add('text', { align:'center' });
+  add('button', { label:'🎀 我的微博' });
+  add('button', { label:'📸 Instagram' });
+  const f = s.elements.find(e => e.litFooter);
+  f.y = y + 4; f.homeY = f.y;
+  s.h = Math.round(f.y + textMetrics(f).h + 64);
+}
+function litFooterEl(){ return scene.elements.find(e => e.litFooter) || null; }
+function litSectionsBottom(){
+  let bottom = LIT_HEADER_BOTTOM;
+  scene.elements.forEach(e => {
+    if (e.groupKind !== 'litsec' || e.hidden) return;
+    const b = bboxOf(e);
+    bottom = Math.max(bottom, b.y + b.h);
+  });
+  return bottom;
+}
+/* 依据板块底部重排页脚与画布高度（长图随板块增减伸缩） */
+function litRelayout(sectionsBottom){
+  const f = litFooterEl();
+  const footH = f ? textMetrics(f).h : 22;
+  if (f) { f.y = n(sectionsBottom + 28); f.homeY = f.y; }
+  scene.h = Math.round((f ? f.y + footH : sectionsBottom) + 64);
+}
+function litAddSection(type, opts){
+  const y = Math.round(litSectionsBottom() + LIT_GAP);
+  const sec = litBuildSection(type, y, opts);
+  sec.els.forEach(normalizeEl); // 补全默认字段，避免面板读取未定义属性
+  addElements(sec.els);
+  litRelayout(y + sec.h);
+  fitStage(); renderStage();
+  toast('板块已添加，画布已加长');
+}
+/* 按钮：图形 ⇄ 字符 ⇄ 图片 图标切换 */
+function litSetIcon(gid, mode){
+  const members = scene.elements.filter(m => m.gid === gid);
+  const pill = members.find(m => m.container);
+  const old = members.filter(m => m.secRole === 'icon');
+  const cur = old.find(m => mode === 'image' ? m.kind === 'image' : mode === 'char' ? m.kind === 'text' : m.kind === 'shape');
+  if (cur) { toast('当前已是该图标样式'); return; }
+  scene.elements = scene.elements.filter(m => !old.includes(m));
+  const accent = (scene.theme && scene.theme.accent) || '#7a5cff';
+  let nel;
+  if (mode === 'char') {
+    nel = makeText({ content:'♡', x:LIT_X+27, y:n(pill.y + 29 - 0.65 * 22), size:22, font:'hei', color:accent,
+      gid, groupKind:'litsec', secType:'button', secRole:'icon', themeKey:'accent', themeApply:'color' });
+  } else if (mode === 'image') {
+    nel = makeImage({ src: phAvatar('♡', accent, '#fbc2eb'), x:LIT_X+26, y:pill.y + 17, w:24, h:24, mask:'circle', filter:'none', stroke:'#ffffff', strokeWidth:0,
+      gid, groupKind:'litsec', secType:'button', secRole:'icon', srcKind:'litBtnIcon' });
+  } else {
+    nel = makeShape('path', { x:LIT_X+26, y:pill.y + 17, w:24, h:24, d:HEART_D, vb:100, fill:accent, fillOpacity:1, stroke:accent, strokeWidth:0,
+      themeKey:'accent', themeApply:'fill', gid, groupKind:'litsec', secType:'button', secRole:'icon' });
+  }
+  nel.homeY = nel.y;
+  if (nel.kind !== 'text') nel.homeH = nel.h;
+  scene.elements.push(nel);
+  selectedId = nel.id;
+  renderStage(); renderRightPanel();
+}
+/* 右侧面板：板块设置盒（文字对齐 / 按钮文字与图标 / 删除板块） */
+function litSecBox(el){
+  if (el.groupKind !== 'litsec') return '';
+  const members = scene.elements.filter(m => m.gid === el.gid);
+  const secType = el.secType || (members.find(m => m.secType) || {}).secType;
+  let html = `<div class="sec"><h4>LitLink 板块</h4>`;
+  if (secType === 'text') {
+    const t = members.find(m => m.kind === 'text');
+    const al = t ? (t.align || 'left') : 'left';
+    html += `<div class="prop-row"><label>对齐</label><div class="seg" style="flex:1">
+      <button data-lit-align="left" class="${al==='left'?'on':''}">左对齐</button>
+      <button data-lit-align="center" class="${al==='center'?'on':''}">居中</button></div></div>`;
+  }
+  if (secType === 'button') {
+    const t = members.find(m => m.kind === 'text' && m.secRole !== 'icon');
+    const iconEl = members.find(m => m.secRole === 'icon');
+    const mode = iconEl ? (iconEl.kind === 'image' ? 'image' : iconEl.kind === 'text' ? 'char' : 'icon') : 'icon';
+    html += `<div class="prop-row"><label>按钮文字</label><input type="text" data-lit-btn value="${esc(t ? t.content : '')}"></div>`;
+    html += `<div class="prop-row"><label>图标样式</label><div class="seg" style="flex:1">
+      <button data-lit-icon="icon" class="${mode==='icon'?'on':''}">图形</button>
+      <button data-lit-icon="char" class="${mode==='char'?'on':''}">字符</button>
+      <button data-lit-icon="image" class="${mode==='image'?'on':''}">图片</button></div></div>`;
+    if (mode === 'char') html += `<div class="prop-row"><label>图标字符</label><input type="text" data-lit-char value="${esc(iconEl ? iconEl.content : '♡')}"></div>`;
+    if (mode === 'image') html += `<div class="prop-row"><button class="btn small" data-lit-iconimg>${icon('image')}更换图标图片</button></div>`;
+    html += `<div style="font-size:11px;color:#9a9aa2;margin-bottom:8px">左侧图标可改为字符或图片；选中图标本身可拖动</div>`;
+  }
+  html += `<div class="prop-row"><button class="btn small danger" data-lit-del>删除整个板块</button></div></div>`;
+  return html;
+}
+function litWireSec(rp, el){
+  if (el.groupKind !== 'litsec') return;
+  const members = () => scene.elements.filter(m => m.gid === el.gid);
+  const del = rp.querySelector('[data-lit-del]');
+  if (del) del.addEventListener('click', () => deleteSelected());
+  rp.querySelectorAll('[data-lit-align]').forEach(b => b.addEventListener('click', () => {
+    const al = b.dataset.litAlign;
+    members().forEach(m => { if (m.kind === 'text' && m.secType === 'text') { m.align = al; m.x = al === 'center' ? Math.round(scene.w / 2) : LIT_X; } });
+    rp.querySelectorAll('[data-lit-align]').forEach(x => x.classList.toggle('on', x === b));
+    renderStage();
+  }));
+  const btn = rp.querySelector('[data-lit-btn]');
+  if (btn) btn.addEventListener('input', () => {
+    members().forEach(m => { if (m.kind === 'text' && m.secRole !== 'icon') m.content = btn.value; });
+    renderStage();
+  });
+  const chr = rp.querySelector('[data-lit-char]');
+  if (chr) chr.addEventListener('input', () => {
+    const ic = members().find(m => m.secRole === 'icon');
+    if (ic && ic.kind === 'text') ic.content = chr.value || '♡';
+    renderStage();
+  });
+  rp.querySelectorAll('[data-lit-icon]').forEach(b => b.addEventListener('click', () => litSetIcon(el.gid, b.dataset.litIcon)));
+  const iimg = rp.querySelector('[data-lit-iconimg]');
+  if (iimg) iimg.addEventListener('click', () => {
+    const ic = members().find(m => m.secRole === 'icon');
+    if (ic) replaceImage(ic);
+  });
 }
 
 /* ---------- 列表小组件预设 ---------- */
@@ -1587,7 +1841,8 @@ function buildTemplateScene(t){
   s.elements.forEach(e => {
     normalizeEl(e);
     if (e.kind === 'text') e._flowH = textMetrics(e).h;
-    e.locked = true;
+    /* LitLink 板块需可拖动/删除，其余模板元素保持锁定 */
+    e.locked = !(s.litMode && e.groupKind === 'litsec');
   });
   return s;
 }
@@ -1648,6 +1903,7 @@ function presetFlow(el){
 function getSel(){ return scene.elements.find(e => e.id === selectedId) || null; }
 
 function setRatio(id){
+  if (scene.litMode) { toast('长图模板：宽度固定，高度随「添加板块」自动增减'); return; }
   if (scene.lockedRatio && id !== scene.lockedRatio) {
     toast('该模板为固定排版，仅支持 ' + scene.lockedRatio + '，其他比例请用「自定义」');
     return;
@@ -1658,7 +1914,7 @@ function setRatio(id){
   renderStage(); fitStage(); renderRightPanel();
 }
 function applyRatio(templateRatio){
-  if (templateRatio) setRatio(templateRatio);
+  if (templateRatio && templateRatio !== 'lit') setRatio(templateRatio);
 }
 
 /* ---------- 渲染 ---------- */
@@ -1676,7 +1932,11 @@ function fitStage(){
     ah = Math.max(ah, fitBase.h - 54 - 52 - pad);
   }
   fitBase.w = window.innerWidth; fitBase.h = Math.max(fitBase.h, window.innerHeight);
-  const scale = Math.min(aw / scene.w, ah / scene.h, 1.4);
+  /* 长图模式：按宽度适配并允许画布区纵向滚动 */
+  const long = scene.litMode && scene.h > scene.w * 1.4;
+  const scale = long ? Math.min(aw / scene.w, 1.4) : Math.min(aw / scene.w, ah / scene.h, 1.4);
+  wrap.style.overflowY = long ? 'auto' : 'hidden';
+  wrap.style.alignItems = long ? 'flex-start' : 'center';
   stage.style.width = Math.round(scene.w * scale) + 'px';
   stage.style.height = Math.round(scene.h * scale) + 'px';
 }
@@ -1732,9 +1992,24 @@ function addTextEl(content){
 function deleteSelected(){
   const el = getSel();
   if (!el) return;
-  const ids = el.gid ? scene.elements.filter(m => m.gid === el.gid).map(m => m.id) : [el.id];
+  const members = el.gid ? scene.elements.filter(m => m.gid === el.gid) : [el];
+  /* LitLink 板块：整块删除后，下方内容整体上移、画布高度收缩 */
+  const isSec = el.groupKind === 'litsec';
+  let secTop = Infinity, secBottom = -Infinity;
+  if (isSec) members.forEach(m => { const b = bboxOf(m); secTop = Math.min(secTop, b.y); secBottom = Math.max(secBottom, b.y + b.h); });
+  const ids = members.map(m => m.id);
   scene.elements = scene.elements.filter(m => !ids.includes(m.id));
   selectedId = null;
+  if (isSec) {
+    const shift = secBottom - secTop + LIT_GAP;
+    scene.elements.forEach(m => {
+      if (m.gid === el.gid || m.hidden) return;
+      const b = bboxOf(m);
+      if (b.y >= secBottom - 0.5) m.y = n(m.y - shift);
+    });
+    litRelayout(litSectionsBottom());
+    fitStage();
+  }
   renderStage(); renderRightPanel();
 }
 function moveLayer(delta){
@@ -1967,6 +2242,27 @@ window.addEventListener('keydown', e => {
 function buildLeftPanel(){
   const lp = document.getElementById('left-panel');
   let html = '';
+  /* 聊天模板：置顶「添加消息」入口 */
+  if (baseTemplateId === 'chat') {
+    html += `<div class="sec"><h4>添加消息</h4>
+      <button class="addbtn" id="chat-add-left">${icon('chat')}＋ 对方的消息（左侧）</button>
+      <button class="addbtn" id="chat-add-right">${icon('chat')}＋ 我的消息（右侧 · 绿）</button></div>`;
+  }
+  /* LitLink 长图：置顶「添加板块」入口 */
+  if (scene.litMode) {
+    html += `<div class="sec"><h4>添加板块</h4>
+      <div class="row" style="margin-bottom:6px">
+        <button class="chip" data-litsec="text-left">文字 · 左对齐</button>
+        <button class="chip" data-litsec="text-center">文字 · 居中</button></div>
+      <div class="row" style="margin-bottom:6px">
+        <button class="chip" data-litsec="img1">图片 · 一张大图</button>
+        <button class="chip" data-litsec="img3">图片 · 三图一行</button>
+        <button class="chip" data-litsec="img4">图片 · 四小图一行</button></div>
+      <div class="row" style="margin-bottom:6px">
+        <button class="chip" data-litsec="button">按钮 · 图标+文字</button>
+        <button class="chip" data-litsec="spacer">空格</button></div>
+      <div style="font-size:11.5px;color:#8f8f98">画布高度随板块自动增减；选中板块内容后可在右侧调整或删除整个板块</div></div>`;
+  }
   html += `<div class="sec"><h4>形状</h4><div class="row">`;
   for (const s of SHAPE_LIST) html += `<button class="shape-btn" data-shape="${s.id}">${s.name}</button>`;
   html += `</div></div>`;
@@ -1997,6 +2293,16 @@ function buildLeftPanel(){
   lp.innerHTML = html;
 
   lp.querySelectorAll('[data-shape]').forEach(b => b.addEventListener('click', () => addShape(b.dataset.shape)));
+  const chatL = lp.querySelector('#chat-add-left');
+  if (chatL) chatL.addEventListener('click', () => { makeBubblePreset('left', '#ffffff', '你好呀！'); toast('已添加左侧消息'); });
+  const chatR = lp.querySelector('#chat-add-right');
+  if (chatR) chatR.addEventListener('click', () => { makeBubblePreset('right', '#95ec69', '这是一条消息'); toast('已添加右侧消息'); });
+  lp.querySelectorAll('[data-litsec]').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.litsec;
+    if (v === 'text-left') litAddSection('text', { align:'left' });
+    else if (v === 'text-center') litAddSection('text', { align:'center' });
+    else litAddSection(v);
+  }));
   lp.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
     const p = PRESETS.find(p => p.name === b.dataset.preset);
     if (p) { p.apply(); toast('已添加预设组件'); }
@@ -2294,7 +2600,9 @@ function wireLayer(rp, el){
 
 function noSelPanel(){
   let html = '';
-  if (scene.lockedRatio) {
+  if (scene.litMode) {
+    html += `<div class="sec"><h4>画布尺寸</h4><div style="font-size:13px;color:#5c5c66;line-height:1.7">长图模式：宽度固定，高度随板块自动增减。<br>在左侧「添加板块」加入文字 / 图片 / 按钮，导出即为长图。</div></div>`;
+  } else if (scene.lockedRatio) {
     html += `<div class="sec"><h4>画布比例</h4><div style="font-size:13px;color:#5c5c66;line-height:1.7">该模板为固定排版（${scene.lockedRatio}）。<br>如需其他比例，请使用首页的「自定义」。</div></div>`;
   } else {
     html += `<div class="sec"><h4>画布比例</h4><div class="seg">`;
@@ -2333,15 +2641,15 @@ function noSelPanel(){
     <div class="prop-row"><label>遮罩颜色</label><input type="color" id="mask-color" value="${/^#[0-9a-fA-F]{6}$/.test(bm.color)?bm.color:'#000000'}"></div>
     <div class="prop-row"><label>不透明度</label><input type="range" id="mask-opacity" min="0" max="100" value="${Math.round((bm.opacity||0)*100)}"><span class="val" id="mask-opacity-v">${Math.round((bm.opacity||0)*100)}%</span></div></div>`;
 
-  /* 主题配色 */
+  /* 主题配色（高自由度：每个颜色角色独立可调） */
   if (scene.theme) {
     html += `<div class="sec"><h4>主题配色</h4>`;
-    for (const k of ['accent', 'bg']) {
-      if (scene.theme[k] == null) continue;
-      const label = (scene.theme.labels && scene.theme.labels[k]) || (k === 'accent' ? '主题色' : '页面底色');
-      html += `<div class="prop-row"><label>${label}</label><input type="color" data-theme="${k}" value="${scene.theme[k]}"></div>`;
+    const labels = scene.theme.labels || {};
+    for (const k in labels) {
+      const v = scene.theme[k] != null ? scene.theme[k] : (scene.theme.defaults ? scene.theme.defaults[k] : null) || '#cccccc';
+      html += `<div class="prop-row"><label>${labels[k]}</label><input type="color" data-theme="${k}" value="${/^#[0-9a-fA-F]{6}$/.test(v) ? v : '#cccccc'}"></div>`;
     }
-    html += `<div style="font-size:11.5px;color:#8f8f98">修改主题色会同步应用到模板的横幅、头像底色、按钮、徽章等元素</div></div>`;
+    html += `<div style="font-size:11.5px;color:#8f8f98">画布内与默认配色相同的文字、形状、描边、占位图会自动跟随各角色变化；手动改过颜色的元素以手动为准（改回默认色可重新同步）</div></div>`;
   }
   html += `<div class="sec"><h4>提示</h4><div style="font-size:12.5px;color:#8f8f98;line-height:1.8">点击画布中的元素进行编辑。<br>拖动移动 · 方块手柄缩放 · 圆点手柄旋转。<br>Del 键删除选中元素，Esc 取消选择。</div></div>`;
   return html;
@@ -2375,6 +2683,7 @@ function wireNoSel(rp){
       readImageFile(f, 1600, d => {
         scene.bgImage = scene.bgImage || { src: '' };
         scene.bgImage.src = d;
+        syncNmCardBg(); // 网易云四图卡片与背景图始终共用
         renderStage();
         toast('背景图已设置');
       }, { lock: true, ratio: scene.w / scene.h });
@@ -2384,6 +2693,7 @@ function wireNoSel(rp){
   const bgClear = rp.querySelector('#bg-img-clear');
   if (bgClear) bgClear.addEventListener('click', () => {
     scene.bgImage = { src: '' };
+    syncNmCardBg(); // 清除后卡片恢复占位底图
     renderStage();
     toast('背景图已清除');
   });
@@ -2439,11 +2749,13 @@ function shapePanel(el){
   }
   html += `<div class="prop-row"><label>描边颜色</label><input type="color" data-p="stroke" value="${el.stroke.length===7?el.stroke:'#55555e'}"></div>`;
   html += `<div class="prop-row"><label>描边粗细</label><input type="range" data-p="strokeWidth" min="0" max="24" step="0.5" value="${el.strokeWidth}"><span class="val" data-v="strokeWidth">${el.strokeWidth}</span></div>`;
-  html += `</div>` + layerBtns(el);
+  html += `<div class="prop-row"><label>旋转</label><input type="range" data-p="rot" min="0" max="360" value="${el.rot||0}"><span class="val" data-v="rot">${el.rot||0}°</span></div>`;
+  html += `</div>` + litSecBox(el) + layerBtns(el);
   return html;
 }
 function wireShape(rp, el){
   wireLayer(rp, el);
+  litWireSec(rp, el);
   const set = (k, v) => { el[k] = v; renderStage(); };
   rp.querySelectorAll('[data-p]').forEach(inp => {
     const k = inp.dataset.p;
@@ -2455,6 +2767,8 @@ function wireShape(rp, el){
       else if (k === 'grad-angle') { el.grad.angle = +inp.value; const v = rp.querySelector('[data-v=grad-angle]'); if (v) v.textContent = inp.value + '°'; }
       else if (k === 'fillOpacity') { el.fillOpacity = +inp.value / 100; const v = rp.querySelector('[data-v=fillOpacity]'); if (v) v.textContent = inp.value + '%'; }
       else if (k === 'rx') { el.rx = +inp.value; const v = rp.querySelector('[data-v=rx]'); if (v) v.textContent = inp.value; }
+      else if (k === 'rot') { el.rot = +inp.value; const v = rp.querySelector('[data-v=rot]'); if (v) v.textContent = inp.value + '°'; }
+      else if (k === 'strokeWidth') { el.strokeWidth = +inp.value; const v = rp.querySelector('[data-v=strokeWidth]'); if (v) v.textContent = inp.value; }
       else el[k] = inp.value;
       renderStage();
     });
@@ -2479,12 +2793,13 @@ function imagePanel(el){
   html += `<div class="prop-row"><label>描边颜色</label><input type="color" data-p="stroke" value="${el.stroke.length===7?el.stroke:'#ffffff'}"></div>`;
   html += `<div class="prop-row"><label>描边粗细</label><input type="range" data-p="strokeWidth" min="0" max="24" step="0.5" value="${el.strokeWidth}"><span class="val" data-v="strokeWidth">${el.strokeWidth}</span></div>`;
   html += tgBtnHTML(el);
-  html += `</div>` + layerBtns(el);
+  html += `</div>` + litSecBox(el) + layerBtns(el);
   return html;
 }
 function wireImage(rp, el){
   wireLayer(rp, el);
   wireTgToggle(rp, el);
+  litWireSec(rp, el);
   rp.querySelector('[data-act=replace]').addEventListener('click', () => replaceImage(el));
   rp.querySelectorAll('[data-p]').forEach(inp => {
     inp.addEventListener('input', () => {
@@ -2517,7 +2832,7 @@ function textPanel(el){
   html += `<div class="prop-row"><label>描边粗细</label><input type="range" data-p="strokeWidth" min="0" max="10" step="0.5" value="${el.strokeWidth}"><span class="val" data-v="strokeWidth">${el.strokeWidth}</span></div>`;
   html += `<div style="font-size:11.5px;color:#9a9aa2;margin-bottom:8px">提示：点击上方装饰预设即可插入文字，回车换行${el.linkKey ? `<br>${icon('link', 'ic h4-ic')} 此文字与页面其他同名位置自动同步` : ''}</div>`;
   html += tgBtnHTML(el);
-  html += `</div>` + layerBtns(el);
+  html += `</div>` + litSecBox(el) + layerBtns(el);
   return html;
 }
 /* 内容切换（icity 日记卡：文字 ⇄ 一排图片） */
@@ -2539,6 +2854,7 @@ function wireTgToggle(rp, el){
 function wireText(rp, el){
   wireLayer(rp, el);
   wireTgToggle(rp, el);
+  litWireSec(rp, el);
   const ta = rp.querySelector('#text-input');
   ta.addEventListener('input', () => {
     el.content = ta.value;
